@@ -409,7 +409,7 @@
         [3, 'hibiscus', 'mwah 💜', 'top:20px;right:22%', '-6deg'],
         [4, 'report', 'graduated! 🎓', 'bottom:-75px;right:0', '6deg'],
         [5, 'bouquet', 'whimsical ✿', 'bottom:-10px;left:1%', '-7deg'],
-        [6, 'red-dress', 'drama break 📺', 'top:-20px;right:30%', '5deg'],
+        [6, 'red-dress', 'drama break 📺', 'top:10px;right:24%', '5deg'],
         [6, 'rose', 'soft heart', 'bottom:-80px;left:1%', '-5deg'],
         [7, 'palace', 'story time', 'bottom:-80px;right:0', '7deg'],
         [8, 'skyblue', 'say hi 💜', 'top:30px;left:4%', '-8deg'],
@@ -419,7 +419,7 @@
       S.forEach(([i, img, cap, pos, rot], k) => {
         const sec = sections[i]; if (!sec) return;
         const el = document.createElement('div');
-        el.className = 'stk rv pop';
+        el.className = 'stk rv pop' + (sec.querySelector('.stk') ? ' m-hide' : '');
         el.style.cssText = pos + ';--rot:' + rot + ';--dur:' + (4.5 + (k % 4) * 0.6) + 's;transition-delay:' + (k % 3) * 0.1 + 's';
         el.innerHTML = '<div class="bob"><span class="cap">' + cap + '</span><img src="/images/stickers/' + img + '.webp" alt="" loading="lazy"></div>';
         sec.appendChild(el);

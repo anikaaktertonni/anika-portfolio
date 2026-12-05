@@ -491,7 +491,7 @@ html[data-theme='dark'] .marquee-track span { color: var(--ink); }
 .rv { transform: translateY(46px) scale(.97); filter: blur(4px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.9,.2,1.1), filter .9s ease; }
 .rv.left { transform: translateX(-60px) rotate(-2deg); }
 .rv.pop { transform: scale(.8) rotate(-4deg); }
-.rv.in { filter: none; }
+.rv.in, .rv.left.in, .rv.pop.in { filter: none; transform: none; opacity: 1; }
 
 /* hero floating hearts */
 .hero { overflow: hidden; }
@@ -562,3 +562,11 @@ html[data-theme='dark'] .marquee-track span { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .stk .bob { animation: none; } }
 .post-card .thumb img, .post-hero img { width:100%; height:100%; object-fit:cover; display:block; }
 .post-hero { aspect-ratio: 16/7; overflow:hidden; }
+html, body { overflow-x: clip; }
+.stk { z-index: 2; }
+.btn, a.btn, .pill-link, main a[class*="btn"] { position: relative; z-index: 3; }
+@media (max-width: 700px) {
+  .stk { top: 6px !important; bottom: auto !important; right: 10px !important; left: auto !important; width: 62px; }
+  .stk.m-hide { display: none; }
+  .stk .cap { font-size: 13px; }
+}
