@@ -575,3 +575,19 @@ html[data-theme='dark'] [data-bear] svg, html[data-theme='dark'] .peek-bear svg,
   filter: drop-shadow(0 0 1.5px #f3e6ff) drop-shadow(0 0 12px rgba(216,180,254,.5));
 }
 html[data-theme='dark'] .site-footer .foot-bear { color: #f3e6ff; }
+/* mobile: move the notebook margin line left so it never runs through text */
+@media (max-width: 700px) {
+  .ruled {
+    background-image:
+      linear-gradient(90deg, transparent 16px, rgba(214, 120, 160, 0.4) 16px, rgba(214, 120, 160, 0.4) 18px, transparent 18px),
+      repeating-linear-gradient(transparent 0 31px, rgba(122, 88, 194, 0.16) 31px 32px);
+  }
+  .ruled, .notebook { padding-left: 32px !important; }
+}
+/* dark mode bears: dark outline + dark eyes instead of white */
+html[data-theme='dark'] [data-bear] svg, html[data-theme='dark'] .peek-bear svg, html[data-theme='dark'] .foot-bear svg, html[data-theme='dark'] .in-bear svg {
+  --ink: #2a1f3d; --paper-soft: #fffaf3; color: #2a1f3d;
+  filter: drop-shadow(0 0 1.5px #f3e6ff) drop-shadow(0 0 10px rgba(216,180,254,.45));
+}
+html[data-theme='dark'] .site-footer .foot-bear { color: #2a1f3d; }
+html[data-theme='dark'] .foot-bear .zz { fill: #d8b4fe; }

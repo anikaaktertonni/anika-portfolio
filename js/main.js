@@ -58,7 +58,7 @@ const BEAR_SLEEP = `
   <ellipse cx="18" cy="45" rx="3.2" ry="2" fill="#f2a7c3"/><ellipse cx="46" cy="45" rx="3.2" ry="2" fill="#f2a7c3"/>
   <path d="M30.8 44 h2.4 l-1.2 1.4z" fill="currentColor"/>
   <path d="M86 46 C 80 42, 79 37, 82 35 C 84.5 33.5, 86.5 35, 87 37 C 87.5 35, 89.5 33.5, 92 35 C 95 37, 94 42, 86 46 Z" fill="#8b5cf6"/>
-  <g font-family="Fraunces, Georgia, serif" font-style="italic" fill="currentColor">
+  <g class="zz" font-family="Fraunces, Georgia, serif" font-style="italic" fill="currentColor">
     <text x="54" y="10" font-size="12" opacity=".7">z</text><text x="62" y="0" font-size="15" opacity=".55">z</text><text x="72" y="-10" font-size="18" opacity=".4">z</text>
   </g>
 </svg>`;
