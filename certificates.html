@@ -6,7 +6,26 @@
   <title>Certificates · Anika Akter Toni</title>
   <meta name="description" content="All certificates of Anika Akter Toni in one place: Grameenphone Academy, Aspire Institute, LinkedIn Marketing Labs, YSSE, LEAD Academy, Rotaract and more.">
   <meta name="theme-color" content="#f6f1fb">
+  <link rel="canonical" href="https://anikatonni.vercel.app/certificates">
+  <meta name="author" content="Anika Akter Toni">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="Certificates · Anika Akter Toni">
+  <meta property="og:description" content="All certificates of Anika Akter Toni in one place: Grameenphone Academy, Aspire Institute, LinkedIn Marketing Labs, YSSE, LEAD Academy, Rotaract and more.">
+  <meta property="og:url" content="https://anikatonni.vercel.app/certificates">
+  <meta property="og:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anika Akter Toni, Marketing Executive and brand storyteller">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Certificates · Anika Akter Toni">
+  <meta name="twitter:description" content="All certificates of Anika Akter Toni in one place: Grameenphone Academy, Aspire Institute, LinkedIn Marketing Labs, YSSE, LEAD Academy, Rotaract and more.">
+  <meta name="twitter:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/main.js"></script>
   <style>
@@ -168,7 +187,7 @@
       const items = CERTS.map((c, i) => ({ c, i })).filter((x) => x.c.cat === g);
       return `<div class="vi-group"><h2 class="vi-h">${ICONS[g] || '✿'} ${g} <b>${items.length}</b></h2><ol class="vi-list">${items.map(({ c, i }) => `
         <li><button type="button" class="vi-item" data-i="${i}" aria-controls="viewer">
-          <img src="/images/certs/thumbs/${c.slug}.jpg" alt="" width="64" height="46" loading="lazy">
+          <img src="/images/certs/thumbs/${c.slug}.webp" alt="" width="64" height="46" loading="lazy">
           <span><b>${c.title}</b><small>${c.issuer}</small></span><span class="d">${c.date || ''}</span>
         </button></li>`).join('')}</ol></div>`;
     }).join('');
@@ -183,7 +202,7 @@
       const img = $('vv-img');
       img.style.opacity = 0;
       img.onload = () => (img.style.opacity = 1);
-      img.src = `/images/certs/${c.slug}.jpg`;
+      img.src = `/images/certs/${c.slug}.webp`;
       img.alt = 'Certificate: ' + c.title;
       $('vv-cat').textContent = c.cat;
       $('vv-title').textContent = c.title;
@@ -193,7 +212,7 @@
       $('vv-badge').hidden = !c.badge;
       $('vv-badge').textContent = c.badge || '';
       $('vv-count').textContent = `${cur + 1} / ${CERTS.length}`;
-      $('vv-open').href = `/images/certs/${c.slug}.jpg`;
+      $('vv-open').href = `/images/certs/${c.slug}.webp`;
       document.querySelectorAll('.vi-item').forEach((b) => {
         const on = +b.dataset.i === cur;
         b.classList.toggle('on', on);

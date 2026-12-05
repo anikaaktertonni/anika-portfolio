@@ -6,7 +6,26 @@
   <title>Gallery · Anika Akter Toni</title>
   <meta name="description" content="Moments from Anika Akter Toni's journey: graduation, ICL, LEAD Academy Town Hall, TEDxUttara, Rotaract, YSSE and more.">
   <meta name="theme-color" content="#f6f1fb">
+  <link rel="canonical" href="https://anikatonni.vercel.app/gallery">
+  <meta name="author" content="Anika Akter Toni">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="Gallery · Anika Akter Toni">
+  <meta property="og:description" content="Moments from Anika Akter Toni's journey: graduation, ICL, LEAD Academy Town Hall, TEDxUttara, Rotaract, YSSE and more.">
+  <meta property="og:url" content="https://anikatonni.vercel.app/gallery">
+  <meta property="og:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anika Akter Toni, Marketing Executive and brand storyteller">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gallery · Anika Akter Toni">
+  <meta name="twitter:description" content="Moments from Anika Akter Toni's journey: graduation, ICL, LEAD Academy Town Hall, TEDxUttara, Rotaract, YSSE and more.">
+  <meta name="twitter:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/main.js"></script>
   <style>
@@ -72,7 +91,7 @@
   <script>
     /* ==========================================================
        GALLERY
-       To add a photo: upload name.jpg AND a small copy sm-name.jpg to
+       To add a photo: upload name.webp AND a small copy sm-name.webp to
        /images/gallery/, then add a line below with img: 'name'.
        ========================================================== */
     const MOMENTS = [
@@ -164,7 +183,7 @@
     const wall = document.getElementById('wall');
     wall.innerHTML = MOMENTS.map((m, i) => {
       const rot = (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.8);
-      const src = m.root ? `/images/${m.img}.jpg` : `/images/gallery/sm-${m.img}.jpg`;
+      const src = m.root ? `/images/${m.img}.webp` : `/images/gallery/sm-${m.img}.webp`;
       const pic = `<img src="${src}" alt="${m.title}" loading="lazy">`;
       return `<button type="button" class="moment rv${m.tall ? ' tall' : ''}" data-i="${i}" style="rotate:${rot}deg">
         <figure class="polaroid"><span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:${-rot * 2}deg;background:${tapes[i % tapes.length]}"></span>
@@ -178,7 +197,7 @@
       const m = MOMENTS[+b.dataset.i];
       const pic = document.getElementById('mb-pic');
       pic.style.background = 'var(--lilac)';
-      pic.innerHTML = `<img src="${m.root ? '/images/' + m.img + '.jpg' : '/images/gallery/' + m.img + '.jpg'}" alt="${m.title}">`;
+      pic.innerHTML = `<img src="${m.root ? '/images/' + m.img + '.webp' : '/images/gallery/' + m.img + '.webp'}" alt="${m.title}">`;
       document.getElementById('mb-date').textContent = m.date;
       document.getElementById('mb-title').textContent = m.title;
       document.getElementById('mb-text').textContent = m.text;

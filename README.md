@@ -26,7 +26,7 @@ Plain HTML, CSS and JavaScript. No build step: Vercel serves the files as they a
   2. In `blog/index.html`, copy one `<a class="post-card">` block to the top of the list and update it.
   3. The post lives at `/blog/your-post-name`.
 - **New certificate:** put the image in `images/certs/` and a small copy in `images/certs/thumbs/` (same file name), then add one line to the `CERTS` list at the bottom of `certificates.html`.
-- **Gallery photos:** upload to `images/gallery/` and set `img: '/images/gallery/name.jpg'` on that moment in the `MOMENTS` list in `gallery.html`.
+- **Gallery photos:** upload to `images/gallery/` and set `img: '/images/gallery/name.webp'` on that moment in the `MOMENTS` list in `gallery.html`.
 - **Résumé:** replace `files/Anika-Akter-Toni-Resume.pdf` (keep the same name).
 
 ## Folder map
