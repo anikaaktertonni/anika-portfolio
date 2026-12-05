@@ -52,11 +52,13 @@
   </style>
 </head>
 <body>
+  <div class="opener" id="opener" aria-hidden="true"><div class="in-box"><div class="in-bear" data-bear="sit"></div><p>borahae 💜</p></div></div>
   <div id="site-nav"></div>
 
   <main>
     <!-- ================= HERO ================= -->
     <section class="hero" id="home">
+      <div class="floaters" aria-hidden="true"></div>
       <div class="shell hero-grid">
         <div>
           <p class="hello rv">
@@ -64,7 +66,7 @@
             welcome to my little purple corner
           </p>
           <h1 class="rv" style="transition-delay:.1s">
-            <span class="first">Anika
+            <span class="first" aria-label="Anika"><span class="ch" style="--i:0;--r:-12deg">A</span><span class="ch" style="--i:1;--r:10deg">n</span><span class="ch" style="--i:2;--r:-8deg">i</span><span class="ch" style="--i:3;--r:12deg">k</span><span class="ch" style="--i:4;--r:-10deg">a</span>
               <svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--violet);height:20px;bottom:-14px"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
             </span>
             <span class="last">Akter Toni<b>.</b></span>
@@ -92,7 +94,7 @@
           </div>
         </div>
 
-        <div class="hero-art">
+        <div class="hero-art" id="hero-art"><div class="tilt-wrap" id="tilt-wrap">
           <svg class="sparkle float" viewBox="0 0 40 40" style="right:6%;top:0;width:30px" aria-hidden="true"><path d="M20 3 C 21 14, 24 18, 37 20 C 24 22, 21 26, 20 37 C 19 26, 16 22, 3 20 C 16 18, 19 14, 20 3 Z" fill="currentColor"/></svg>
           <svg class="sparkle" viewBox="0 0 40 40" style="left:0;top:48%;width:24px;color:#f2a7c3" aria-hidden="true"><path d="M20 3 C 21 14, 24 18, 37 20 C 24 22, 21 26, 20 37 C 19 26, 16 22, 3 20 C 16 18, 19 14, 20 3 Z" fill="currentColor"/></svg>
           <div class="kraft rv pop"></div>
@@ -107,7 +109,7 @@
             <div class="bubble">say hi ↓</div>
             <a href="/contact" class="bear-sit float" data-bear="sit" aria-label="Go to contact page"></a>
           </div>
-        </div>
+        </div></div>
       </div>
     </section>
 
@@ -340,6 +342,37 @@
   <div id="site-footer"></div>
 
   <script>
+    // intro: first visit per session only
+    (function () {
+      const el = document.getElementById('opener');
+      let seen = false; try { seen = sessionStorage.getItem('intro'); sessionStorage.setItem('intro', 1); } catch (e) {}
+      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.remove(); return; }
+      setTimeout(() => { el.classList.add('done'); setTimeout(() => el.remove(), 600); }, 1300);
+    })();
+    // floating hearts & sparkles
+    (function () {
+      const box = document.querySelector('.floaters'), icons = ['💜', '🤍', '✿', '✦', '💜', '♡'];
+      for (let i = 0; i < 22; i++) {
+        const s = document.createElement('span');
+        s.textContent = icons[i % icons.length];
+        s.style.left = Math.random() * 100 + '%';
+        s.style.fontSize = 12 + Math.random() * 18 + 'px';
+        s.style.color = i % 2 ? 'var(--violet)' : '#f2a7c3';
+        s.style.animationDuration = 9 + Math.random() * 10 + 's';
+        s.style.animationDelay = -Math.random() * 18 + 's';
+        box.appendChild(s);
+      }
+    })();
+    // 3D tilt on hero collage
+    (function () {
+      const art = document.getElementById('hero-art'), w = document.getElementById('tilt-wrap');
+      if (!matchMedia('(pointer: fine)').matches) return;
+      art.addEventListener('mousemove', (e) => {
+        const r = art.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+        w.style.transform = `rotateY(${px * 18}deg) rotateX(${-py * 14}deg)`;
+      });
+      art.addEventListener('mouseleave', () => (w.style.transform = ''));
+    })();
     // marquee words (edit freely)
     (function () {
       const words = ['brand storytelling', 'social media', 'content creation', 'market research', 'business development', 'event management', 'caption writing', 'k-drama marathons', 'borahae'];

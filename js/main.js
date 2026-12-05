@@ -166,8 +166,8 @@ function toast(msg) {
   t._h = setTimeout(() => t.classList.remove('show'), 1800);
 }
 
-function hearts(x, y) {
-  for (let k = 0; k < 7; k++) {
+function hearts(x, y, n = 7) {
+  for (let k = 0; k < n; k++) {
     const h = document.createElement('span');
     h.className = 'hearts-burst';
     h.textContent = ['💜', '🤍', '✿'][k % 3];
@@ -218,6 +218,27 @@ function copyButtons() {
   });
 }
 
+// ---- custom cursor (dot + ring), hearts on click ----
+function cursor() {
+  if (!matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('click', (e) => { if (e.target.closest('a,button,.polaroid,.moment')) hearts(e.clientX, e.clientY, 4); });
+    return;
+  }
+  document.documentElement.classList.add('has-cursor');
+  const dot = document.createElement('div'); dot.className = 'c-dot';
+  const ring = document.createElement('div'); ring.className = 'c-ring';
+  document.body.append(dot, ring);
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`; dot.classList.remove('hide'); ring.classList.remove('hide'); });
+  (function loop() { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); })();
+  const sel = 'a,button,.polaroid,.ticket,.sticky,.post-card,.card,.moment,.vi-item,.notebook,.trait,.skill-note,input';
+  document.addEventListener('mouseover', (e) => { const on = !!e.target.closest(sel); ring.classList.toggle('hover', on); dot.classList.toggle('hover', on); });
+  addEventListener('mousedown', () => ring.classList.add('down'));
+  addEventListener('mouseup', () => ring.classList.remove('down'));
+  document.addEventListener('mouseleave', () => { dot.classList.add('hide'); ring.classList.add('hide'); });
+  document.addEventListener('click', (e) => hearts(e.clientX, e.clientY, 4));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   buildNav();
   buildFooter();
@@ -225,4 +246,5 @@ document.addEventListener('DOMContentLoaded', () => {
   reveal();
   progress();
   copyButtons();
+  cursor();
 });
