@@ -72,23 +72,31 @@
   <script>
     /* ==========================================================
        GALLERY
-       To add a real photo: upload it to /images/gallery/ and set
-       img: '/images/gallery/your-photo.jpg' on the moment below.
-       Moments without a photo show a soft illustrated card.
+       To add a photo: upload name.jpg AND a small copy sm-name.jpg to
+       /images/gallery/, then add a line below with img: 'name'.
        ========================================================== */
     const MOMENTS = [
-      { img: '/images/anika-hero-sm.jpg', tall: true, date: '2026', title: 'Soft heart, big plans', cap: 'saree, a rose and big dreams', text: 'My favourite portrait. Maroon saree, a single red rose and the quiet confidence of someone who knows what she wants next.', bg: '#e7ddf8', emo: '🌹' },
-      { date: 'sep 2026', title: 'Day one at ICL', cap: 'new desk, new chapter', text: 'Joined Intelligent Card Limited as a Marketing Executive. ICL makes SIM cards, bank cards and NFC tech in-house, with 10 million SIMs and 12 billion scratch cards produced so far. Alhamdulillah, this is just the beginning.', bg: '#d3dbf7', emo: '💳' },
-      { date: '2026', title: 'Graduation day', cap: 'BBA, done! 🎓', text: 'From late-night study sessions to every presentation, the Department of Marketing at BUBT shaped who I am. Thanks to my teachers, and to myself for believing in me.', bg: '#f3d9ec', emo: '🎓', tall: true },
-      { date: 'sep 2026', title: 'AI for Marketers Summit', cap: 'learning from Philip Kotler', text: 'Joined the live AI for Marketers Summit featuring Professor Philip Kotler. Marketing is changing fast, and I want to grow with it.', bg: '#d7eee2', emo: '🤖' },
-      { date: '30 aug 2025', title: 'LEAD Academy Town Hall 2025', cap: 'representing BUBT SWC', text: 'Represented BUBT Social Welfare Club at Krishibari Estates, Savar. Meaningful talks, inspiring mentors, and an amazing session on the design process.', bg: '#f6ecc2', emo: '🏛️' },
-      { date: '2026', title: 'GritQuest at BUBT', cap: 'passion, perseverance, achievement', text: 'A month-long program by BUBT Career Guidance with leaders from Syngenta and ACI. Real roadmaps for the corporate world, way beyond textbooks.', bg: '#e7ddf8', emo: '🧭' },
-      { date: '2025', title: 'TEDxUttara 2025', cap: 'campus ambassador ✨', text: 'Selected as Campus Ambassador for TEDxUttara 2025, representing BUBT and celebrating the Power of Possibility.', bg: '#f8dccd', emo: '🎤', tall: true },
-      { date: 'feb 2025', title: '21st February stall', cap: 'two days straight 💜', text: 'Volunteered at the Marketing Department\'s departmental stall for International Mother Language Day. Tired feet, full heart.', bg: '#f3d9ec', emo: '🌸' },
-      { date: '2025', title: 'Best Youth Ambassador', cap: 'YSSE family', text: 'Selected as Best Youth Ambassador at Youth School for Social Entrepreneurs, alongside Best Intern of the Business Development Department.', bg: '#d7eee2', emo: '🏅' },
-      { date: 'sep 2025', title: 'Rotaract Assembly 2025-26', cap: 'Rotaract Club of Dhaka Dynamic', text: 'Kicking off a new Rotary year with my Rotaract family. Service above self, always.', bg: '#d3dbf7', emo: '⚙️' },
-      { date: 'feb 2025', title: 'Youth Fest 2025', cap: 'volunteer squad', text: 'Volunteered at Youth Fest 2025 at BUBT. Preparation, teamwork and a lot of laughter.', bg: '#f6ecc2', emo: '🎪' },
-      { date: 'jan 2026', title: 'Life at PRAN-RFL', cap: 'learning on the floor', text: 'My merchandising internship at Chorka Textile. Samples, QC, order tracking and the great quality vs. cost puzzle.', bg: '#f8dccd', emo: '🧵' },
+      { img: 'anika-hero-sm', root: true, tall: true, date: '2026', title: 'Soft heart, big plans', cap: 'saree, a rose and big dreams', text: 'My favourite portrait. A maroon saree, a single red rose and the quiet confidence of someone who knows what she wants next.' },
+      { img: 'internship-report', tall: true, date: '2026', title: 'Internship report, submitted!', cap: 'the last big BBA milestone', text: 'Standing under the Department of Marketing sign with my bound internship report. Four years of BUBT in one black folder.' },
+      { img: 'tedxuttara-ca', date: 'dec 2025', title: 'TEDxUttara Campus Ambassador', cap: 'power of possibility ✨', text: 'Represented BUBT as Campus Ambassador for TEDxUttara 2025, held on 13 December at BGMEA University of Fashion & Technology.' },
+      { img: 'beach-hibiscus', date: 'oct 2025', title: 'Sea breeze, hibiscus and me', cap: 'golden hour at the beach', text: 'A hibiscus in my hair, the sea behind me and the kind of sunset you never want to end.' },
+      { img: 'report-day-friends', tall: true, date: '2026', title: 'Report day with my people', cap: 'we made it, together', text: 'Internship reports in hand with friends who carried me through every deadline, right in front of the BUBT logo.' },
+      { img: 'lead-townhall', tall: true, date: '30 aug 2025', title: 'LEAD Academy Town Hall 2025', cap: 'AI-based upskilling!', text: 'Represented BUBT Social Welfare Club at Krishibari Estates, Savar. Inspiring mentors, meaningful talks and a brilliant session on the design process.' },
+      { img: 'marketing-carnival-volunteer', tall: true, date: 'nov 2025', title: 'Marketing Carnival 2025', cap: 'volunteer, dept. of marketing', text: 'Volunteered for BUBT Marketing Carnival 2025: industry visit, AdMaker workshop, the AdVibe seminar and AdFiesta 2.0.' },
+      { img: 'marketing-carnival-booth', date: 'nov 2025', title: 'At the carnival booth', cap: 'registrations & good vibes', text: 'Running the Marketing Carnival registration desk with the team. Lots of forms, lots of smiles.' },
+      { img: 'leo-sister-coordinator', date: '2025-26', title: 'Sister Leo Coordinator', cap: 'Leo Club of Dhaka Platinum Unique', text: 'Appointed Sister Leo Coordinator for 2025-26 at Leo Club of Dhaka Platinum Unique, District 315B3. Love, respect, dignity.' },
+      { img: 'club-assembly-certificate', date: 'sep 2025', title: 'Rotaract Club Assembly', cap: 'certificate time 💜', text: 'Receiving my certificate at the Rotaract Club of Dhaka Dynamic Club Assembly for Rotary Year 2025-26.' },
+      { img: 'tedxuttara-expo', date: 'dec 2025', title: 'TEDxUttara day', cap: 'with the team at the expo', text: 'On the TEDxUttara event floor with fellow ambassadors and organisers. Big ideas, bigger crowd.' },
+      { img: 'iscea-70', tall: true, date: '2025', title: 'ISCEA Prize 2025', cap: '70% scholarship, team BUBT', text: 'Our BUBT team (BUBT-0101-25) won a 70% scholarship towards the Global CSCA certification at the ISCEA Global Supply Chain Case Competition 2025.' },
+      { img: 'rooftop-sunset-friends', date: '2025', title: 'Rooftop sunset', cap: 'lilac and golden hour', text: 'Sunset with my girls. Lilac outfit, of course.' },
+      { img: 'lead-academy-team', date: 'aug 2025', title: 'LEAD Academy crew', cap: 'BUBT SWC representatives', text: 'With fellow BUBT Social Welfare Club representatives at the LEAD Academy Town Hall Meeting 2025.' },
+      { img: 'tedxuttara-swc', date: '2025', title: 'A proud announcement', cap: 'Associate Executive, Media & PR', text: 'BUBT Social Welfare Club celebrating my TEDxUttara Campus Ambassador selection, where I serve as Associate Executive (Media & PR).' },
+      { img: 'beach-red-dress', date: 'oct 2025', title: 'Red by the waves', cap: 'drama-heroine moment', text: 'A red dress, the sea and a little main-character energy. Every k-drama fan needs one beach shot.' },
+      { img: 'club-assembly-gift', date: 'sep 2025', title: 'Club Assembly, part two', cap: 'thank you, Rotaract', text: 'A little token of appreciation from Rotaract Club of Dhaka Dynamic at the 2025-26 Club Assembly.' },
+      { img: 'blue-saree', date: '2025', title: 'Sky blue saree day', cap: 'soft and calm', text: 'A quiet moment in a sky-blue saree. Soft is a strength too.' },
+      { img: 'heritage-palace', date: '2025', title: 'A palace visit', cap: 'old rooms, new stories', text: 'Exploring a heritage palace. Carved beds, old doors and a lot of history in one room.' },
+      { img: 'photobooth-bouquet', date: '2025', title: 'Photobooth fun', cap: 'veil, flowers, say cheese!', text: 'Flowers, a tiny veil and a pink photobooth. Whimsical is my default setting.' },
+      { img: 'evening-event', tall: true, date: '2025', title: 'All dressed up', cap: 'evening elegance', text: 'Dressed up for a family celebration. Pearls and soft beige, always a good idea.' },
     ];
 
     const doodle = '<svg class="doodle" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#7a58c2" stroke-width="1.6" stroke-linecap="round"><path d="M20 30 C 30 20, 40 40, 50 30"/><path d="M160 120 C 170 110, 180 130, 190 120"/></g><g fill="#ffffff"><circle cx="170" cy="28" r="3"/><circle cx="30" cy="118" r="2.5"/><circle cx="150" cy="40" r="1.8"/></g><path d="M178 70 C 172 66, 171 61, 174 59 C 176 58, 178 59, 178.5 61 C 179 59, 181 58, 183 59 C 186 61, 185 66, 178 70 Z" fill="#8b5cf6" opacity=".6"/></svg>';
@@ -96,10 +104,11 @@
     const wall = document.getElementById('wall');
     wall.innerHTML = MOMENTS.map((m, i) => {
       const rot = (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.8);
-      const pic = m.img ? `<img src="${m.img}" alt="${m.title}" loading="lazy">` : `${doodle}<span class="emo">${m.emo}</span>`;
+      const src = m.root ? `/images/${m.img}.jpg` : `/images/gallery/sm-${m.img}.jpg`;
+      const pic = `<img src="${src}" alt="${m.title}" loading="lazy">`;
       return `<button type="button" class="moment rv${m.tall ? ' tall' : ''}" data-i="${i}" style="rotate:${rot}deg">
         <figure class="polaroid"><span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:${-rot * 2}deg;background:${tapes[i % tapes.length]}"></span>
-          <div class="pic" style="background:${m.bg}">${pic}</div>
+          <div class="pic" style="background:var(--lilac)">${pic}</div>
           <figcaption><span class="date">${m.date}</span><span class="cap">${m.cap}</span></figcaption></figure></button>`;
     }).join('');
 
@@ -108,8 +117,8 @@
       const b = e.target.closest('.moment'); if (!b) return;
       const m = MOMENTS[+b.dataset.i];
       const pic = document.getElementById('mb-pic');
-      pic.style.background = m.bg;
-      pic.innerHTML = m.img ? `<img src="${m.img}" alt="${m.title}">` : m.emo;
+      pic.style.background = 'var(--lilac)';
+      pic.innerHTML = `<img src="${m.root ? '/images/' + m.img + '.jpg' : '/images/gallery/' + m.img + '.jpg'}" alt="${m.title}">`;
       document.getElementById('mb-date').textContent = m.date;
       document.getElementById('mb-title').textContent = m.title;
       document.getElementById('mb-text').textContent = m.text;

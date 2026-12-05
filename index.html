@@ -25,6 +25,12 @@
     .letter-mini .sig { margin-top: 32px; font-family: var(--hand); font-size: 28px; line-height: 1.1; }
     .letter-mini .sig b { display: block; font-size: 40px; color: var(--violet); font-weight: 700; }
     @media (max-width: 900px) { .about-strip { grid-template-columns: 1fr; } .letter-mini { padding: 28px 22px 28px 34px; } }
+  .g-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; align-items: start; }
+    .g-strip .polaroid { padding: 10px 10px 12px; transition: transform .3s; }
+    .g-strip .polaroid:hover { transform: scale(1.05) rotate(0deg); }
+    .g-strip img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+    .g-strip figcaption { font-size: 20px; }
+    @media (max-width: 900px) { .g-strip { grid-template-columns: repeat(5, 70%); overflow-x: auto; padding: 10px 4px 20px; scroll-snap-type: x mandatory; } .g-strip .polaroid { scroll-snap-align: start; } }
   </style>
 </head>
 <body>
@@ -259,12 +265,32 @@
       </div>
     </section>
 
-    <!-- ================= BLOG ================= -->
+    <!-- ================= GALLERY PREVIEW ================= -->
     <section style="padding-top:100px">
       <div class="shell">
         <div class="sec-head">
           <div class="rv left">
             <p class="kicker">chapter four ·</p>
+            <h2 class="h2">The photo <em>album.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--mint)"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+          <a class="btn-paper rv" href="/gallery">see all moments ↗</a>
+        </div>
+        <div class="g-strip">
+          <a href="/gallery" class="polaroid rv" style="rotate:-3deg"><img src="/images/gallery/sm-internship-report.jpg" alt="Anika with her internship report at the BUBT Department of Marketing" loading="lazy"><figcaption>report, submitted!</figcaption></a>
+          <a href="/gallery" class="polaroid rv" style="rotate:2deg"><img src="/images/gallery/sm-tedxuttara-ca.jpg" alt="TEDxUttara Campus Ambassador poster" loading="lazy"><figcaption>TEDxUttara CA ✨</figcaption></a>
+          <a href="/gallery" class="polaroid rv" style="rotate:-1.5deg"><img src="/images/gallery/sm-beach-hibiscus.jpg" alt="Anika at the beach with a hibiscus in her hair" loading="lazy"><figcaption>golden hour</figcaption></a>
+          <a href="/gallery" class="polaroid rv" style="rotate:3deg"><img src="/images/gallery/sm-lead-townhall.jpg" alt="Anika at LEAD Academy Town Hall 2025" loading="lazy"><figcaption>LEAD Town Hall</figcaption></a>
+          <a href="/gallery" class="polaroid rv" style="rotate:-2deg"><img src="/images/gallery/sm-report-day-friends.jpg" alt="Anika with friends at BUBT" loading="lazy"><figcaption>my people 💜</figcaption></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BLOG ================= -->
+    <section style="padding-top:100px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">chapter five ·</p>
             <h2 class="h2">From my <em>notebook.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--butter)"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
           </div>
           <a class="btn-paper rv" href="/blog">all posts ↗</a>
