@@ -570,3 +570,8 @@ html, body { overflow-x: clip; }
   .stk.m-hide { display: none; }
   .stk .cap { font-size: 13px; }
 }
+/* dark mode: give the bears a warm halo so they stand out */
+html[data-theme='dark'] [data-bear] svg, html[data-theme='dark'] .peek-bear svg, html[data-theme='dark'] .foot-bear svg {
+  filter: drop-shadow(0 0 1.5px #f3e6ff) drop-shadow(0 0 12px rgba(216,180,254,.5));
+}
+html[data-theme='dark'] .site-footer .foot-bear { color: #f3e6ff; }
