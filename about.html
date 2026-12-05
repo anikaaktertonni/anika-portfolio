@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Anika Akter Toni</title>
+  <meta name="description" content="About Anika Akter Toni: BBA Marketing graduate from BUBT, Marketing Executive at ICL, brand storyteller, k-drama lover and BTS fan.">
+  <meta name="theme-color" content="#f6f1fb">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js"></script>
+  <style>
+    .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: start; }
+    .letter { position: relative; padding: 44px 56px 44px 84px; border-radius: 4px; box-shadow: var(--shadow-md); rotate: -0.6deg; }
+    .letter .dear { font-family: var(--hand); font-size: 32px; line-height: 32px; }
+    .letter p.body { margin-top: 32px; font-size: 19px; line-height: 32px; color: var(--ink-soft); }
+    .letter .hw { font-family: var(--hand); font-size: 1.45em; line-height: 0; color: var(--violet); }
+    .letter .sig { margin-top: 32px; font-family: var(--hand); font-size: 28px; line-height: 1.1; }
+    .letter .sig b { display: block; font-size: 42px; color: var(--violet); }
+    .letter .ps { margin-top: 24px; font-family: var(--hand); font-size: 22px; color: var(--muted); }
+    .side-col { display: flex; flex-direction: column; align-items: center; gap: 44px; }
+    .side-col .polaroid { width: 270px; rotate: 3deg; }
+    .side-col .polaroid img { aspect-ratio: 1; object-fit: cover; object-position: 50% 15%; }
+
+    .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 22px; }
+    .trait { padding: 26px 22px; position: relative; color: #2c2340; box-shadow: var(--shadow); font-family: var(--hand); font-size: 22px; line-height: 1.2; }
+    .trait b { display: block; font-size: 34px; line-height: 1; margin-bottom: 8px; }
+    .trait:nth-child(1) { background:#f6ecc2; rotate: -2deg; }
+    .trait:nth-child(2) { background: #e4dbf7; rotate: 1.5deg; }
+    .trait:nth-child(3) { background: #f3d9ec; rotate: -1deg; }
+    .trait:nth-child(4) { background: #d7eee2; rotate: 2deg; }
+    .trait:nth-child(5) { background: #d3dbf7; rotate: -1.5deg; }
+
+    .bias {
+      position: relative; overflow: hidden; border-radius: 14px; padding: 54px; color: #f1eafd;
+      background: radial-gradient(circle at 80% 10%, #8b5cf6 0, transparent 40%), radial-gradient(circle at 10% 90%, #c084fc 0, transparent 45%), #2a1d45;
+      box-shadow: var(--shadow-md);
+    }
+    .bias .stars span { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; opacity: .7; animation: twinkle 3s ease-in-out infinite; }
+    @keyframes twinkle { 50% { opacity: .15; } }
+    .bias-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: center; }
+    .bias h2 { font-family: var(--hand); font-size: clamp(44px, 6vw, 72px); line-height: 1; color: #f6e3ff; }
+    .bias h2 em { font-family: var(--display); font-weight: 400; }
+    .bias p { margin-top: 16px; color: #ddd0f5; font-size: 17px; }
+    .bias ul { list-style: none; display: grid; gap: 14px; }
+    .bias li { display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 10px; background: rgba(255,255,255,.07); border: 1px dashed rgba(255,255,255,.22); }
+    .bias li .ic { font-size: 22px; line-height: 1.2; }
+    .bias li b { display: block; font-size: 16px; }
+    .bias li span { font-size: 14px; color: #cfc2ea; }
+    .bias .lightstick { position: absolute; right: 30px; top: 24px; width: 54px; opacity: .9; }
+
+    .edu { display: grid; gap: 18px; }
+    .edu-row { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: center; padding: 22px 26px; }
+    .edu-row .yr { font-family: var(--hand); font-size: 26px; color: var(--violet); }
+    .edu-row b { font-size: 18px; }
+    .edu-row p { color: var(--muted); font-size: 14px; }
+    .edu-row .gpa { font-family: var(--display); font-style: italic; font-size: 28px; }
+    @media (max-width: 640px) { .edu-row { grid-template-columns: 1fr; gap: 4px; } }
+
+    .awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .award { padding: 24px; display: flex; gap: 16px; }
+    .award .medal { width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: var(--lilac); font-size: 22px; }
+    .award b { font-size: 16px; display: block; }
+    .award p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    .quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .quote { position: relative; padding: 40px 34px 30px; background: var(--card); box-shadow: var(--shadow-md); }
+    .quote:nth-child(1) { rotate: -1deg; }
+    .quote:nth-child(2) { rotate: 1deg; }
+    .quote .mark { position: absolute; top: -10px; left: 24px; font-family: var(--display); font-size: 90px; line-height: 1; color: var(--lavender); }
+    .quote p { position: relative; font-family: var(--display); font-style: italic; font-size: 19px; line-height: 1.6; color: var(--ink-soft); }
+    .quote .who { margin-top: 18px; font-weight: 600; }
+    .quote .who small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .about-grid, .bias-grid, .quotes { grid-template-columns: 1fr; }
+      .letter { padding: 30px 22px 30px 36px; }
+      .bias { padding: 32px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <header class="page-head">
+      <div class="shell">
+        <p class="kicker rv">the about page ·</p>
+        <h1 class="h1 rv">Hi, I'm <em>Anika.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h1>
+        <p class="lead rv">Marketing Executive by day, brand storyteller always, and a k-drama watcher by night. Here's the longer version.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="shell about-grid">
+        <div class="letter ruled rv">
+          <span class="tape" style="top:-12px;left:70px;rotate:-6deg"></span>
+          <span class="tape" style="top:-12px;right:70px;rotate:5deg;background:#f2a7c3"></span>
+          <p class="dear">Dear reader,</p>
+          <p class="body">I'm Anika Akter Toni, a marketer from Mirpur, Dhaka. I graduated with a BBA in Marketing from <span class="hw">BUBT</span>, and somewhere between class presentations, club events and late-night caption drafts, I realised what I love most: helping brands tell stories that feel human.</p>
+          <p class="body">Right now I'm a Marketing Executive at <span class="hw">Intelligent Card Limited</span>, where I research prospects, build our pipeline and meet clients. Before that I learned merchandising on the production floor at PRAN-RFL, ran social media for Adviza International, and interned in business development at YSSE, where I was named Best Intern of my department.</p>
+          <p class="body">People usually describe me as soft and kind, and I am. But I'm also <span class="hw">ambitious</span>. I volunteer, I lead teams in Rotaract and Leo Club, and I say yes to things that scare me a little, like hosting, pitching and learning tools I've never touched.</p>
+          <p class="body">When I'm not working, I'm probably watching a drama with a cup of tea, or listening to BTS with V's voice on repeat. Purple is not just a colour for me. It's a promise to keep trusting and loving people for a long time.</p>
+          <p class="sig">with love,<b>Anika 💜</b></p>
+          <p class="ps">p.s. based in Mirpur, Dhaka · BBA Marketing, BUBT · open to marketing & brand roles</p>
+        </div>
+        <div class="side-col">
+          <figure class="polaroid wiggle rv pop">
+            <span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:-3deg;background:#d7eee2"></span>
+            <img src="/images/anika-hero-sm.jpg" alt="Portrait of Anika Akter Toni" width="540" height="720">
+            <figcaption>the girl behind the captions</figcaption>
+          </figure>
+          <div class="sticky rv pop" style="background:#f6ecc2;rotate:-4deg;width:240px"><small>currently</small>Marketing Executive at ICL 💜</div>
+          <div class="sticky rv pop" style="background:#e4dbf7;rotate:3deg;width:240px"><small>also</small>Content Writer at Rotaract Club of Dhaka Dynamic</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- traits -->
+    <section style="padding-top:110px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">five little things ·</p>
+            <h2 class="h2">What I'm <em>made of.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:#f2a7c3"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+        </div>
+        <div class="traits">
+          <div class="trait rv"><b>✿ soft</b>I listen first. Teams feel safe sharing ideas around me.</div>
+          <div class="trait rv"><b>🔥 ambitious</b>Four internships, fifteen-plus roles, and a lot more on the list.</div>
+          <div class="trait rv"><b>✍ storyteller</b>Captions, pitches, posts. I find the human angle in every brand.</div>
+          <div class="trait rv"><b>🔎 curious</b>Research is my comfort zone, from markets to competitors.</div>
+          <div class="trait rv"><b>🤝 kind-hearted</b>Volunteer at heart, from blood drives to youth fests.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- bias corner -->
+    <section style="padding-top:110px">
+      <div class="shell">
+        <div class="bias rv">
+          <div class="stars" aria-hidden="true"></div>
+          <svg class="lightstick float" viewBox="0 0 60 120" aria-hidden="true"><circle cx="30" cy="32" r="24" fill="rgba(216,180,254,.35)" stroke="#f6e3ff" stroke-width="2"/><path d="M30 46 C 20 39, 18 32, 22 28 C 25 25, 29 27, 30 31 C 31 27, 35 25, 38 28 C 42 32, 40 39, 30 46 Z" fill="#c084fc"/><rect x="25" y="56" width="10" height="56" rx="5" fill="#f6e3ff"/></svg>
+          <div class="bias-grid">
+            <div>
+              <p class="hand" style="font-size:24px;color:#d8b4fe">the bias corner ·</p>
+              <h2>Things that make me <em>smile.</em></h2>
+              <p>Every portfolio has a serious side. This is the other one. 💜</p>
+            </div>
+            <ul>
+              <li><span class="ic">💜</span><div><b>Borahae, always</b><span>BTS is my comfort playlist, and V's deep voice is the one I could listen to forever.</span></div></li>
+              <li><span class="ic">📺</span><div><b>K-dramas &amp; dramas</b><span>Slow-burn romance, found family, a good plot twist. "One more episode" is a lie I tell nightly.</span></div></li>
+              <li><span class="ic">🎶</span><div><b>K-pop on the commute</b><span>Mirpur traffic is easier with a good playlist.</span></div></li>
+              <li><span class="ic">🌙</span><div><b>Big dreams, soft heart</b><span>Whimsical and kind, but I never stop planning the next big thing.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- education -->
+    <section id="education" style="padding-top:110px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">the report card ·</p>
+            <h2 class="h2">Where I <em>studied.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--butter)"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+        </div>
+        <div class="edu">
+          <div class="edu-row card rv"><span class="yr">2022 - 2026</span><div><b>BBA, Major in Marketing</b><p>Bangladesh University of Business &amp; Technology (BUBT) · digital marketing, consumer behaviour, brand strategy, market research</p></div><span class="gpa">CGPA 3.73</span></div>
+          <div class="edu-row card rv"><span class="yr">2020</span><div><b>Higher Secondary Certificate, Science</b><p>Brahmanbaria United College · volunteer in blood crisis management</p></div><span class="gpa">GPA 4.58</span></div>
+          <div class="edu-row card rv"><span class="yr">2018</span><div><b>Secondary School Certificate, Science</b><p>Sabera Sobhan Government Girls High School</p></div><span class="gpa">GPA 4.17</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- awards -->
+    <section id="awards" style="padding-top:110px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">the trophy shelf ·</p>
+            <h2 class="h2">Awards &amp; <em>honours.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+          <a class="btn-paper rv" href="/certificates">see the certificates ↗</a>
+        </div>
+        <div class="awards">
+          <div class="award card rv"><span class="medal">🏅</span><div><b>Best Intern, Business Development</b><p>YSSE Virtual Internship Program, Batch 13 (2025). Also Best Intern of the Week.</p></div></div>
+          <div class="award card rv"><span class="medal">🌟</span><div><b>Best Youth / Campus Ambassador</b><p>YSSE, plus Best Team Leader and Best Team Contributor.</p></div></div>
+          <div class="award card rv"><span class="medal">🥇</span><div><b>Gold Certificate</b><p>YSSE Virtual Internship, for 90%+ performance ratings.</p></div></div>
+          <div class="award card rv"><span class="medal">📊</span><div><b>70% Award</b><p>ISCEA Global Case Competition.</p></div></div>
+          <div class="award card rv"><span class="medal">🎬</span><div><b>3rd Place, Ad-Making</b><p>BUBT. Also First Runner-up in an FGD contest and BizzMaster Quiz semi-finalist.</p></div></div>
+          <div class="award card rv"><span class="medal">🎓</span><div><b>Aspire Leaders Program 2026</b><p>Aspire Institute, with Harvard faculty involvement. 40 hours of coursework.</p></div></div>
+          <div class="award card rv"><span class="medal">✨</span><div><b>Certificate of Excellence</b><p>Grameenphone Academy · GenAI &amp; Prompt Engineering (2026).</p></div></div>
+          <div class="award card rv"><span class="medal">🎤</span><div><b>Campus Ambassador recognitions</b><p>TEDxUttara 2025, YSSE, Skill Catalyst, Creative IT, ILC and AmarGhorBD.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- kind words -->
+    <section style="padding-top:110px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">kind words ·</p>
+            <h2 class="h2">What people <em>say.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:#f2a7c3"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+        </div>
+        <div class="quotes">
+          <figure class="quote rv">
+            <span class="tape" style="top:-12px;right:30px;rotate:6deg"></span>
+            <span class="mark" aria-hidden="true">"</span>
+            <p>Anika Akter Toni has consistently demonstrated exceptional insight in identifying and pursuing new avenues for growth, significantly strengthening YSSE's partnerships and outreach. Her dedication and strategic thinking make her an invaluable asset.</p>
+            <figcaption class="who">Sheikh Mohammad Yousuf Hossain<small>Founder &amp; President, Youth School for Social Entrepreneurs (YSSE)</small></figcaption>
+          </figure>
+          <figure class="quote rv">
+            <span class="tape" style="top:-12px;right:30px;rotate:-5deg;background:#f2a7c3"></span>
+            <span class="mark" aria-hidden="true">"</span>
+            <p>She perfectly combines her real-world skills with the strong business knowledge she gains from her BBA studies. She is very organized, pays close attention to details, and is a great team player. Any company would be lucky to have her on their team.</p>
+            <figcaption class="who">Fardin Rahman Khan Raafi<small>Marketing Executive, Augmex Technologies · worked with Anika on the same team</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script>
+    // little twinkling stars in the bias corner
+    (function () {
+      const box = document.querySelector('.bias .stars');
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement('span');
+        s.style.left = Math.random() * 100 + '%';
+        s.style.top = Math.random() * 100 + '%';
+        s.style.animationDelay = (Math.random() * 3) + 's';
+        box.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>

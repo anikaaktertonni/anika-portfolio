@@ -1,305 +1,308 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anika Akter Toni | Portfolio</title>
-    
-    <!-- Custom Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23D48C8C'/><text x='50' y='50' font-family='sans-serif' font-size='60' font-weight='bold' fill='%234A1525' dominant-baseline='central' text-anchor='middle'>A</text></svg>">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Link to your CSS file -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anika Akter Toni · Marketing Executive & Brand Storyteller</title>
+  <meta name="description" content="Anika Akter Toni, Marketing Executive at Intelligent Card Limited (ICL) and brand storyteller from Dhaka. Social media, content, market research and business development.">
+  <meta name="theme-color" content="#f6f1fb">
+  <meta property="og:title" content="Anika Akter Toni · Marketing Executive & Brand Storyteller">
+  <meta property="og:description" content="Marketing Executive at ICL. Brand storyteller, content creator, and a soft heart with big ambitions.">
+  <meta property="og:image" content="/images/anika-hero-sm.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js"></script>
+  <style>
+    .highlights .notebook:nth-child(odd) { rotate: -0.6deg; }
+    .highlights .notebook:nth-child(even) { rotate: 0.5deg; }
+    .about-strip { display: grid; grid-template-columns: 1fr 340px; gap: 60px; align-items: center; }
+    .letter-mini { position: relative; padding: 40px 44px 40px 80px; border-radius: 4px; box-shadow: var(--shadow-md); rotate: -0.8deg; }
+    .letter-mini p { font-size: 19px; line-height: 32px; color: var(--ink-soft); }
+    .letter-mini p + p { margin-top: 32px; }
+    .letter-mini .hand-word { font-family: var(--hand); font-size: 1.45em; line-height: 0; color: var(--violet); }
+    .letter-mini .dear { font-family: var(--hand); font-size: 30px; line-height: 32px; margin-bottom: 32px; }
+    .letter-mini .sig { margin-top: 32px; font-family: var(--hand); font-size: 28px; line-height: 1.1; }
+    .letter-mini .sig b { display: block; font-size: 40px; color: var(--violet); font-weight: 700; }
+    @media (max-width: 900px) { .about-strip { grid-template-columns: 1fr; } .letter-mini { padding: 28px 22px 28px 34px; } }
+  </style>
 </head>
 <body>
+  <div id="site-nav"></div>
 
-    <!-- Click Spark Canvas -->
-    <canvas id="spark-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;"></canvas>
-<!-- Subtle Cursor Grid Background -->
-    <canvas id="cursor-grid-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;"></canvas>
-    <!-- STICKY HEADER -->
-    <header id="main-header" class="sticky-header">
-        <div class="logo"><span>✦</span> Anika</div>
-        
-        <div class="header-right-container">
-            <nav class="nav-links">
-                <a href="#home" class="active">Home</a>
-                <a href="#about">About</a>
-                <a href="#experience">Experience</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="#certificates">Certificates</a>
-                <a href="#contact">Contact</a>
-            </nav>
-            <div class="header-actions">
-                <a href="https://linkedin.com/in/anikaaktertonni" target="_blank" class="icon-link" title="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                </a>
-                <a href="mailto:anikaaktertonni90@gmail.com" class="icon-link" title="Email Me">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </a>
-                <a href="Anika Akter Toni CV.pdf" download class="icon-btn" title="Download CV">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                </a>
-                <a href="#contact" class="lets-talk-btn">Let's Talk</a>
-                <div class="theme-toggle" id="themeToggle" style="margin-left: 10px;">
-                    <span class="icon">☀️</span>
-                    <span class="icon">🌙</span>
-                    <div class="ball"></div>
-                </div>
-            </div>
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="shell hero-grid">
+        <div>
+          <p class="hello rv">
+            <svg viewBox="0 0 40 36" class="heart-beat" aria-hidden="true"><path d="M20 33 C 6 23, 2 15, 6 8 C 10 1, 18 3, 20 10 C 22 3, 30 1, 34 8 C 38 15, 34 23, 20 33 Z" fill="var(--violet)"/></svg>
+            welcome to my little purple corner
+          </p>
+          <h1 class="rv" style="transition-delay:.1s">
+            <span class="first">Anika
+              <svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--violet);height:20px;bottom:-14px"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="last">Akter Toni<b>.</b></span>
+          </h1>
+          <div class="rv" style="transition-delay:.2s">
+            <span class="role-pill"><i></i> Marketing Executive at ICL 💜</span>
+          </div>
+          <p class="intro rv" style="transition-delay:.25s">
+            I'm a <strong>marketer and brand storyteller</strong> from Dhaka. I turn ideas, captions and conversations into brands that people
+            <span class="circled">remember<svg viewBox="0 0 200 90" preserveAspectRatio="none" aria-hidden="true"><path d="M150 12 C 110 2, 30 6, 12 38 C 0 66, 60 86, 120 82 C 180 78, 198 50, 186 28 C 176 12, 140 6, 112 10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>.
+          </p>
+          <div class="hero-cta rv" style="transition-delay:.3s">
+            <a class="btn-ink" href="/experience">see my journey
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10M7 17 17 7"/></svg></a>
+            <a class="btn-paper" href="/files/Anika-Akter-Toni-Resume.pdf" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+              résumé</a>
+          </div>
+          <div class="socials rv" style="transition-delay:.35s">
+            <a href="https://www.linkedin.com/in/anikaaktertonni" target="_blank" rel="noopener">linkedin ↗</a>
+            <a href="https://www.instagram.com/anikaanu19/" target="_blank" rel="noopener">instagram ↗</a>
+            <a href="https://www.facebook.com/anika.tonni.604251" target="_blank" rel="noopener">facebook ↗</a>
+            <a href="https://github.com/anikaaktertonni" target="_blank" rel="noopener">github ↗</a>
+            <a href="mailto:anikaaktertonni90@gmail.com">email ↗</a>
+          </div>
         </div>
-    </header>
 
-    <section id="home" class="hero">
-        <div class="hero-text">
-            <div class="availability-badge"><span class="bullet">•</span> Open to opportunities</div>
-            
-            <!-- Huge, Interactive Name -->
-            <h1 class="hero-name-interactive">Anika Akter Toni</h1>
-            <h2 class="hero-subtitle animate-title">Dynamic Marketing & PR Professional</h2>
-            
-            <p>I am an adaptable and motivated individual specializing in social media management, content creation, and business development. I am passionate about continuous learning and applying creative problem-solving to drive organizational growth.</p>
-            
-            <div class="core-stack">
-                <span class="stack-tag">Marketing</span>
-                <span class="stack-tag">Content Creation</span>
-                <span class="stack-tag">Social Media Management</span>
-                <span class="stack-tag">Business Development</span>
-                <span class="stack-tag">Event Management</span>
-            </div>
-
-            <a href="#experience" class="btn">View My Work</a>
+        <div class="hero-art">
+          <svg class="sparkle float" viewBox="0 0 40 40" style="right:6%;top:0;width:30px" aria-hidden="true"><path d="M20 3 C 21 14, 24 18, 37 20 C 24 22, 21 26, 20 37 C 19 26, 16 22, 3 20 C 16 18, 19 14, 20 3 Z" fill="currentColor"/></svg>
+          <svg class="sparkle" viewBox="0 0 40 40" style="left:0;top:48%;width:24px;color:#f2a7c3" aria-hidden="true"><path d="M20 3 C 21 14, 24 18, 37 20 C 24 22, 21 26, 20 37 C 19 26, 16 22, 3 20 C 16 18, 19 14, 20 3 Z" fill="currentColor"/></svg>
+          <div class="kraft rv pop"></div>
+          <figure class="polaroid wiggle rv pop" style="transition-delay:.15s">
+            <span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:-4deg;background:#f2a7c3"></span>
+            <div class="photo"><img src="/images/anika-hero.jpg" alt="Anika Akter Toni in a maroon saree, holding a red rose" width="1080" height="1440" fetchpriority="high"></div>
+            <figcaption>soft heart, big plans ✿</figcaption>
+          </figure>
+          <div class="sticky note-now rv pop" style="transition-delay:.3s"><small>right now</small>Marketing Executive at ICL 💜</div>
+          <div class="sticky note-count rv pop" style="transition-delay:.4s"><b>22</b> certificates &amp; counting!</div>
+          <div class="bubble-wrap rv pop" style="transition-delay:.5s">
+            <div class="bubble">say hi ↓</div>
+            <a href="/contact" class="bear-sit float" data-bear="sit" aria-label="Go to contact page"></a>
+          </div>
         </div>
-        <div class="hero-image">
-            <div class="arch-container">
-                <img src="profile.jpg" alt="Anika Akter Toni" class="arch-img">
-            </div>
-        </div>
+      </div>
     </section>
 
-    <section id="about" class="section">
-        <div class="section-header">
-            <h2 class="animate-title">Welcome To My World</h2>
-            <p>Balancing academic rigor with active community engagement and professional internships, I consistently strive to bridge the gap between theory and practical application.</p>
+    <!-- ================= MARQUEE ================= -->
+    <section class="marquee-band" aria-label="Things I do">
+      <div class="marquee-strip">
+        <div class="marquee">
+          <div class="marquee-track">
+            <div style="display:flex">
+              <span>brand storytelling<i data-icon="heart" style="display:contents"></i></span>
+            </div>
+          </div>
         </div>
-        <div class="stats-wrapper">
-            <div class="stat-card">
-                <h3>3.73</h3>
-                <p>BBA CGPA</p>
-            </div>
-            <div class="stat-card">
-                <h3>4</h3>
-                <p>Work Roles</p>
-            </div>
-            <div class="stat-card">
-                <h3>6+</h3>
-                <p>Major Awards</p>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <section id="experience" class="section">
-        <div class="section-header">
-            <h2 class="animate-title">Proving My Expertise</h2>
-            <p>A track record of building strong customer relationships and executing successful brand promotions.</p>
+    <!-- ================= HIGHLIGHTS ================= -->
+    <section class="highlights" style="padding-top:90px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">chapter one ·</p>
+            <h2 class="h2">Where I've <em>been.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+          <a class="btn-paper rv" href="/experience">the whole journey ↗</a>
         </div>
-        <div class="experience-cards-container">
-            <div class="exp-card">
-                <div class="exp-card-content">
-                    <span class="date">2026</span>
-                    <h4>Marketing Merchandiser</h4>
-                    <h5>Pran-RFL (Chorka Textile)</h5>
-                    <p>Conducted market analysis and applied creative thinking to achieve sales targets. Collaborated through teamwork to drive consumer satisfaction and manage customer relationships.</p>
-                </div>
+
+        <article class="notebook ruled rv">
+          <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div>
+            <p class="tagline">no. 01 · b2b marketing · sep 2026 to now</p>
+            <h3>Intelligent Card Limited</h3>
+            <p class="where">Marketing Executive · Dhaka</p>
+            <p class="desc">ICL makes SIM cards, bank cards and NFC technology completely in-house. I build our prospect pipeline, research new clients and show up at client meetings to tell the ICL story.</p>
+            <p style="margin-top:14px"><span class="hl">70+ new prospects mapped · 2 bank client meetups</span></p>
+            <div class="tags"><span>#b2b</span><span>#prospecting</span><span>#client-relations</span><span>#strategic-marketing</span></div>
+          </div>
+          <div class="side">
+            <div class="frame">
+              <span class="tape" style="top:-12px;left:24px;rotate:-8deg"></span>
+              <div class="art" style="background:var(--lilac)">
+                <svg viewBox="0 0 300 220" aria-hidden="true">
+                  <rect x="14" y="14" width="272" height="192" rx="4" fill="#fffdf8"/>
+                  <g transform="rotate(-8 120 110)"><rect x="50" y="60" width="140" height="88" rx="10" fill="#cbb8ef" stroke="#2c2340" stroke-width="1.6"/><rect x="66" y="84" width="26" height="20" rx="4" fill="#f6ecc2" stroke="#2c2340" stroke-width="1.2"/><rect x="66" y="120" width="90" height="6" rx="3" fill="#2c2340" opacity=".5"/></g>
+                  <g transform="rotate(6 200 120)"><rect x="150" y="76" width="110" height="70" rx="8" fill="#f7d9e6" stroke="#2c2340" stroke-width="1.6"/><path d="M234 100 a10 10 0 0 1 0 22 M240 94 a18 18 0 0 1 0 34" fill="none" stroke="#7a58c2" stroke-width="2.4" stroke-linecap="round"/></g>
+                  <text x="30" y="192" font-family="JetBrains Mono, monospace" font-size="10" fill="#2c2340">sim · bank · nfc</text>
+                </svg>
+              </div>
             </div>
-            <div class="exp-card">
-                <div class="exp-card-content">
-                    <span class="date">2025</span>
-                    <h4>Social Media Manager & Caption Writer</h4>
-                    <h5>Adviza International</h5>
-                    <p>Conducted research and data analysis to support campaign planning. Managed media platforms and created content, executing strategies for brand promotion.</p>
-                </div>
+          </div>
+        </article>
+
+        <article class="notebook ruled rv">
+          <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div>
+            <p class="tagline">no. 02 · social media · content</p>
+            <h3>Adviza International</h3>
+            <p class="where">Social Media Manager &amp; Caption Writer</p>
+            <p class="desc">I plan and run content across Facebook and Instagram, write the captions, schedule posts, track what works and keep an eye on competitors so every post earns its place.</p>
+            <p style="margin-top:14px"><span class="hl" style="background:linear-gradient(transparent 38%, var(--butter) 38%, var(--butter) 88%, transparent 88%)">Certificate of Achievement · "360° Marketing" project</span></p>
+            <div class="tags"><span>#content</span><span>#captions</span><span>#analytics</span><span>#canva</span></div>
+          </div>
+          <div class="side">
+            <div class="frame">
+              <span class="tape" style="top:-12px;left:24px;rotate:-8deg;background:#f6ecc2"></span>
+              <div class="art" style="background:#f6ecc2">
+                <svg viewBox="0 0 300 220" aria-hidden="true">
+                  <rect x="14" y="14" width="272" height="192" rx="4" fill="#fffdf8"/>
+                  <rect x="96" y="30" width="108" height="164" rx="14" fill="#fff" stroke="#2c2340" stroke-width="1.6"/>
+                  <rect x="106" y="48" width="88" height="70" rx="6" fill="#cbb8ef"/>
+                  <path d="M150 96 C 140 89, 138 82, 142 79 C 145 77, 149 78, 150 82 C 151 78, 155 77, 158 79 C 162 82, 160 89, 150 96 Z" fill="#7a58c2"/>
+                  <rect x="106" y="128" width="70" height="6" rx="3" fill="#2c2340" opacity=".5"/>
+                  <rect x="106" y="142" width="54" height="6" rx="3" fill="#2c2340" opacity=".3"/>
+                  <g fill="#f2a7c3"><circle cx="230" cy="70" r="6"/><circle cx="246" cy="96" r="4"/><circle cx="60" cy="140" r="5"/></g>
+                  <text x="214" y="160" font-family="Caveat, cursive" font-size="20" fill="#7a58c2">+ likes!</text>
+                </svg>
+              </div>
             </div>
-            <div class="exp-card">
-                <div class="exp-card-content">
-                    <span class="date">2025</span>
-                    <h4>Virtual & Contributing Intern</h4>
-                    <h5>YSSE & LEAD Academy</h5>
-                    <p>Identified opportunities through market research, coordinated meetings, and contributed to brand promotion via content creation and strategic activities.</p>
-                </div>
+          </div>
+        </article>
+
+        <article class="notebook ruled rv">
+          <div class="rings" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div>
+            <p class="tagline">no. 03 · business development · award</p>
+            <h3>YSSE</h3>
+            <p class="where">Business Development Intern · Batch 13</p>
+            <p class="desc">Market research, partner outreach and promo content for a school that empowers young social entrepreneurs. I walked out with the Gold certificate and a title I'm still smiling about.</p>
+            <p style="margin-top:14px"><span class="hl" style="background:linear-gradient(transparent 38%, var(--blush) 38%, var(--blush) 88%, transparent 88%)">Best Intern of the Business Development Department</span></p>
+            <div class="tags"><span>#research</span><span>#partnerships</span><span>#outreach</span></div>
+          </div>
+          <div class="side">
+            <div class="frame">
+              <span class="tape" style="top:-12px;left:24px;rotate:-8deg;background:#d7eee2"></span>
+              <div class="art" style="background:var(--blush)">
+                <svg viewBox="0 0 300 220" aria-hidden="true">
+                  <rect x="14" y="14" width="272" height="192" rx="4" fill="#fffdf8"/>
+                  <circle cx="150" cy="96" r="44" fill="#f6ecc2" stroke="#2c2340" stroke-width="1.6"/>
+                  <circle cx="150" cy="96" r="32" fill="none" stroke="#2c2340" stroke-width="1.2" stroke-dasharray="3 4"/>
+                  <path d="M150 74 l7 14 15 2 -11 10 3 15 -14 -7 -14 7 3 -15 -11 -10 15 -2z" fill="#7a58c2"/>
+                  <path d="M126 134 l-12 44 18 -8 10 16 8 -46 M174 134 l12 44 -18 -8 -10 16 -8 -46" fill="#cbb8ef" stroke="#2c2340" stroke-width="1.4" stroke-linejoin="round"/>
+                  <text x="196" y="194" font-family="JetBrains Mono, monospace" font-size="10" fill="#2c2340">gold · batch 13</text>
+                </svg>
+              </div>
             </div>
-            <div class="exp-card">
-                <div class="exp-card-content">
-                    <span class="date">2022</span>
-                    <h4>Data Entry Operator</h4>
-                    <h5>R.K. Group of Industries</h5>
-                    <p>Handled accurate documentation and supported export-import operations to ensure the smooth coordination of international trade.</p>
-                </div>
-            </div>
-        </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section id="skills" class="section">
-        <div class="section-header">
-            <h2 class="animate-title">We Can Help Transform You</h2>
-            <p>My diverse skill set enables me to adapt quickly and deliver results across multiple facets of business operations.</p>
+    <!-- ================= TICKETS ================= -->
+    <section style="padding-top:80px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">chapter two ·</p>
+            <h2 class="h2">A ticket stub <em>collection.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:#f2a7c3"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+          <a class="btn-paper rv" href="/certificates">all the certificates ↗</a>
         </div>
-        <div class="skills-grid">
-            <div class="skill-card">
-                <h3>Event Management</h3>
-                <p>Coordinating complex projects and supporting humanitarian activities efficiently as demonstrated through my Red Crescent volunteer work.</p>
-            </div>
-            <div class="skill-card active">
-                <h3>Content Creation</h3>
-                <p>Executing creative strategies, reel making, and writing captivating captions.</p>
-            </div>
-            <div class="skill-card">
-                <h3>Market Research</h3>
-                <p>Identifying opportunities, data tracking, and applying insights to sales targets.</p>
-            </div>
-            <div class="skill-card">
-                <h3>Leadership</h3>
-                <p>Guiding teams and fostering community engagement through active facilitation in Rotaract and Leo Clubs.</p>
-            </div>
+      </div>
+      <div class="shell">
+        <div class="tickets rv">
+          <a class="ticket" href="/certificates#ysse-best-intern-letter" style="background:#f3d9ec"><div class="top"><span>admit one</span><span>no. 001</span></div><p class="big">Best Intern</p><p class="org">YSSE · Business Development</p><div class="perf"></div><p class="bottom">virtual internship program, batch 13 · appreciation letter</p><p class="year">2025</p></a>
+          <a class="ticket" href="/certificates#aspire-leaders-program-2026" style="background:#e4dbf7"><div class="top"><span>admit one</span><span>no. 002</span></div><p class="big">Aspire Leader</p><p class="org">Aspire Institute</p><div class="perf"></div><p class="bottom">9 weeks, 40 hours, first-gen leaders from 150+ countries</p><p class="year">apr 2026</p></a>
+          <a class="ticket" href="/experience#leadership" style="background:#f6ecc2"><div class="top"><span>admit one</span><span>no. 003</span></div><p class="big">Best Youth Ambassador</p><p class="org">YSSE</p><div class="perf"></div><p class="bottom">plus Best Team Leader &amp; Best Team Contributor</p><p class="year">2025</p></a>
+          <a class="ticket" href="/certificates#gp-genai-prompt-engineering" style="background:#d3dbf7"><div class="top"><span>admit one</span><span>no. 004</span></div><p class="big">Excellence</p><p class="org">Grameenphone Academy</p><div class="perf"></div><p class="bottom">GenAI &amp; Prompt Engineering certificate of excellence</p><p class="year">jun 2026</p></a>
+          <a class="ticket" href="/about#awards" style="background:#d7eee2"><div class="top"><span>admit one</span><span>no. 005</span></div><p class="big">70% Award</p><p class="org">ISCEA Global Case Competition</p><div class="perf"></div><p class="bottom">supply chain case, solved with a marketer's eye</p><p class="year">2025</p></a>
+          <a class="ticket" href="/about#awards" style="background:#f8dccd"><div class="top"><span>admit one</span><span>no. 006</span></div><p class="big">3rd Place</p><p class="org">Ad-Making Contest · BUBT</p><div class="perf"></div><p class="bottom">plus First Runner-up (FGD) &amp; BizzMaster Quiz semi-finalist</p><p class="year">bubt</p></a>
+          <a class="ticket" href="/certificates#adviza-360-marketing" style="background:#fdfaff"><div class="top"><span>admit one</span><span>no. 007</span></div><p class="big">Achievement</p><p class="org">Adviza International</p><div class="perf"></div><p class="bottom">"360° Marketing" project, for strategy and presentation</p><p class="year">2025</p></a>
         </div>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-        <div class="section-header">
-            <h2 class="animate-title">Projects & Leadership</h2>
-            <p>Guiding teams and fostering community engagement through active facilitation.</p>
+    <!-- ================= ABOUT STRIP ================= -->
+    <section style="padding-top:90px">
+      <div class="shell">
+        <div class="rv left">
+          <p class="kicker">chapter three ·</p>
+          <h2 class="h2">A little <em>about me.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
         </div>
-        <div class="two-column">
-            <div class="column-box" style="width: 100%;">
-                <h3 style="color: var(--primary-pink); margin-top: 0;">Extracurricular & Strategic Roles</h3>
-                <div class="list-item">
-                    <strong>Rotaract Club of Dhaka Dynamic</strong>
-                    Content Writer & Board Executive
-                </div>
-                <div class="list-item">
-                    <strong>Leo Club of Dhaka Platinum Unique</strong>
-                    Sister Leo Coordinator
-                </div>
-                <div class="list-item">
-                    <strong>BUBT Business & Social Welfare Club</strong>
-                    Career Guidance Office Facilitator
-                </div>
+        <div class="about-strip" style="margin-top:48px">
+          <div class="letter-mini ruled rv">
+            <span class="tape" style="top:-12px;left:60px;rotate:-6deg"></span>
+            <span class="tape" style="top:-12px;right:60px;rotate:5deg;background:#f2a7c3"></span>
+            <p class="dear">Dear reader,</p>
+            <p>I'm a BBA Marketing graduate from BUBT who fell in love with <span class="hand-word">stories</span>, the ones brands tell and the ones people remember. These days I do that at ICL, one prospect and one pitch at a time.</p>
+            <p>Off the clock, I'm probably three episodes deep into a <span class="hand-word">k-drama</span>, humming something from BTS (V's voice, always), and making plans way bigger than my to-do list.</p>
+            <p class="sig">with love,<b>Anika 💜</b></p>
+          </div>
+          <div style="display:flex;justify-content:center" class="rv pop">
+            <div class="receipt">
+              <p class="title">ANIKA'S CORNER</p>
+              <p class="sub">mirpur, dhaka · est. 2022 · order #0730</p>
+              <hr>
+              <ul>
+                <li><span>certificates</span><span class="dots"></span><b>× 22</b></li>
+                <li><span>roles &amp; ambassadorships</span><span class="dots"></span><b>× 15+</b></li>
+                <li><span>BBA CGPA</span><span class="dots"></span><b>3.73</b></li>
+                <li><span>internships</span><span class="dots"></span><b>× 4</b></li>
+                <li><span>"best intern" titles</span><span class="dots"></span><b>× 2</b></li>
+                <li><span>k-dramas finished</span><span class="dots"></span><b>lost count</b></li>
+                <li><span>BTS songs on repeat</span><span class="dots"></span><b>∞</b></li>
+              </ul>
+              <hr>
+              <p class="total"><span>TOTAL</span><span>one purple heart</span></p>
+              <p class="thanks">borahae, come again ✿</p>
+              <div class="barcode"></div>
             </div>
+          </div>
         </div>
+        <div style="margin-top:40px;text-align:center" class="rv"><a class="btn-paper" href="/about">read the full letter ↗</a></div>
+      </div>
     </section>
 
-    <section id="certificates" class="section">
-        <div class="section-header">
-            <h2 class="animate-title">Certificates & Accolades</h2>
-            <p>Recognition for excellence in academics, leadership, and professional performance.</p>
+    <!-- ================= BLOG ================= -->
+    <section style="padding-top:100px">
+      <div class="shell">
+        <div class="sec-head">
+          <div class="rv left">
+            <p class="kicker">chapter four ·</p>
+            <h2 class="h2">From my <em>notebook.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true" style="color:var(--butter)"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h2>
+          </div>
+          <a class="btn-paper rv" href="/blog">all posts ↗</a>
         </div>
-        <div class="two-column">
-            <div class="column-box">
-                <h3 style="color: var(--primary-pink); margin-top: 0;">Education</h3>
-                <div class="list-item">
-                    <strong>BBA, Major in Marketing (2025)</strong>
-                    Bangladesh University of Business and Technology (BUBT) • CGPA 3.73
-                </div>
-                <div class="list-item">
-                    <strong>Higher Secondary Certificate (2020)</strong>
-                    Brahmanbaria United College • GPA 4.58 (Science)
-                </div>
-                <div class="list-item">
-                    <strong>Secondary School Certificate (2018)</strong>
-                    Sabera Sobhan Gov. Girls High School • GPA 4.17 (Science)
-                </div>
-            </div>
-            
-            <div class="column-box">
-                <h3 style="color: var(--primary-pink); margin-top: 0;">Awards & Honors</h3>
-                <div class="list-item">
-                    <strong>Campus Ambassador Recognitions</strong>
-                    TEDxUttara 2025, YSSE, Skill Catalyst, Creative IT, ILC, AmarGhorBD.
-                </div>
-                <div class="list-item">
-                    <strong>YSSE Awards</strong>
-                    Best Intern of the Batch, Best intern of the week, Best Campus Ambassador, Best Team Leader, Best team contributor.
-                </div>
-                <div class="list-item">
-                    <strong>Competitions & Scholarships</strong>
-                    70% Award ISCEA Global Case Competition, 3rd Place Ad-Making (BUBT), First Runner-up (FGD), Semi-finalist (BizzMaster Quiz).
-                </div>
-            </div>
+        <div class="post-grid">
+          <a class="post-card rv" href="/blog/quality-vs-cost"><span class="emoji">🧵</span><p class="meta">jul 2026 · 4 min read</p><h3>Quality vs. cost: the tug-of-war on the production floor</h3><p>Premium hand-feel, locked FOB price. Here's how I learned to engineer value instead of cutting corners.</p><span class="more">read it →</span></a>
+          <a class="post-card rv" href="/blog/beyond-bogo" style="transition-delay:.1s"><span class="emoji">🏷️</span><p class="meta">jun 2026 · 4 min read</p><h3>Beyond BOGO: why discounts can't buy loyalty</h3><p>Most local brands are stuck in a price war. Trust is the way out.</p><span class="more">read it →</span></a>
+          <a class="post-card rv" href="/blog/learning-how-to-learn" style="transition-delay:.2s"><span class="emoji">📚</span><p class="meta">apr 2026 · 3 min read</p><h3>The most important skill of 2026: learning how to learn</h3><p>Skills now expire in about five years. Titles fade, but the habit of learning keeps you relevant.</p><span class="more">read it →</span></a>
         </div>
+      </div>
     </section>
 
-    <footer id="contact" class="modern-footer">
-        <div class="footer-top">
-            <!-- Brand Section -->
-            <div class="footer-brand">
-                <div class="footer-logo">
-                    <span class="logo-circle">AT</span>
-                    <h3>Anika Akter Toni</h3>
-                </div>
-                <p>Dynamic marketing professional passionate about brand communication, creative strategies, and driving organizational growth.</p>
-                <p class="footer-location">Mirpur 2, Dhaka, Bangladesh</p>
-                <div class="social-circles">
-                    <a href="https://linkedin.com/in/anikaaktertonni" target="_blank" title="LinkedIn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                    </a>
-                    <a href="mailto:anikaaktertonni90@gmail.com" title="Email">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    </a>
-                    <a href="tel:+8801680110773" title="Phone">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                    </a>
-                </div>
-            </div>
-            
-            <!-- Quick Links -->
-            <div class="footer-links">
-                <h4>QUICK LINKS</h4>
-                <div class="link-columns">
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#experience">Experience</a></li>
-                        <li><a href="#projects">Projects</a></li>
-                    </ul>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#skills">Skills</a></li>
-                        <li><a href="#certificates">Certificates</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Contact Info -->
-            <div class="footer-contact">
-                <h4>CONTACT</h4>
-                <ul>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <a href="mailto:anikaaktertonni90@gmail.com">anikaaktertonni90@gmail.com</a>
-                    </li>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <a href="tel:+8801680110773">+880 168 011 0773</a>
-                    </li>
-                    <li>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                        <a href="https://linkedin.com/in/anikaaktertonni" target="_blank">LinkedIn Profile</a>
-                    </li>
-                </ul>
-            </div>
+    <!-- ================= CTA ================= -->
+    <section style="padding-top:110px">
+      <div class="shell" style="text-align:center">
+        <div class="rv">
+          <p class="kicker">the last page ·</p>
+          <h2 class="h2">Let's make something <em>memorable.</em></h2>
+          <p class="lead" style="margin:20px auto 0">Open to marketing, brand and business development roles, collaborations, and long chats about campaigns (or dramas).</p>
+          <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a class="btn-ink" href="/contact">send me a postcard 💌</a>
+            <a class="btn-paper" href="mailto:anikaaktertonni90@gmail.com">anikaaktertonni90@gmail.com</a>
+          </div>
         </div>
-        
-        <div class="footer-bottom">
-            <p>&copy; 2026 Anika Akter Toni. All rights reserved.</p>
-            <span class="opportunities-text">Open to opportunities</span>
-        </div>
-    </footer>
+      </div>
+    </section>
+  </main>
 
-    <button class="scroll-top-btn" id="scrollTopBtn" title="Go to top">↑</button>
+  <div id="site-footer"></div>
 
-    <!-- Link to your JavaScript file -->
-    <script src="main.js"></script>
+  <script>
+    // marquee words (edit freely)
+    (function () {
+      const words = ['brand storytelling', 'social media', 'content creation', 'market research', 'business development', 'event management', 'caption writing', 'k-drama marathons', 'borahae'];
+      const paw = '<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C 6 23, 2 15, 6 8 C 10 1, 18 3, 20 10 C 22 3, 30 1, 34 8 C 38 15, 34 23, 20 33 Z" fill="currentColor"/></svg>';
+      const group = (hidden) => `<div style="display:flex"${hidden ? ' aria-hidden="true"' : ''}>${words.map((w) => `<span>${w}${paw}</span>`).join('')}</div>`;
+      document.querySelector('.marquee-track').innerHTML = group(false) + group(true);
+    })();
+  </script>
 </body>
 </html>

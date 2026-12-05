@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery · Anika Akter Toni</title>
+  <meta name="description" content="Moments from Anika Akter Toni's journey: graduation, ICL, LEAD Academy Town Hall, TEDxUttara, Rotaract, YSSE and more.">
+  <meta name="theme-color" content="#f6f1fb">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/main.js"></script>
+  <style>
+    .album {
+      position: relative; padding: 18px; border-radius: 16px; box-shadow: var(--shadow-md);
+      background: linear-gradient(135deg, #cbb8ef, #f2c9dc);
+    }
+    html[data-theme='dark'] .album { background: linear-gradient(135deg, #3a2e58, #5a3550); }
+    .album-inner { position: relative; border-radius: 8px; padding: 50px 36px 60px; background: var(--paper-soft); }
+    .album-inner::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 60px; translate: -50% 0; background: linear-gradient(90deg, transparent, rgba(80,55,120,.10) 45%, rgba(80,55,120,.16) 50%, rgba(80,55,120,.10) 55%, transparent); pointer-events: none; }
+    .wall { position: relative; columns: 3 260px; column-gap: 34px; }
+    .moment { break-inside: avoid; margin-bottom: 40px; display: block; width: 100%; text-align: left; transition: transform .3s; }
+    .moment:hover { transform: scale(1.03) rotate(0deg) !important; z-index: 2; }
+    .moment .polaroid { padding: 12px 12px 14px; }
+    .moment .pic { aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; position: relative; }
+    .moment.tall .pic { aspect-ratio: 3 / 4; }
+    .moment .pic img { width: 100%; height: 100%; object-fit: cover; }
+    .moment .pic .emo { font-size: 64px; filter: drop-shadow(0 6px 8px rgba(60,40,90,.2)); }
+    .moment .pic .doodle { position: absolute; inset: 0; opacity: .5; }
+    .moment figcaption { text-align: left; }
+    .moment .date { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #857a9c; margin-bottom: 2px; }
+    .moment .cap { font-family: var(--hand); font-size: 23px; color: #2c2340; line-height: 1.1; }
+
+    .mbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(25,20,37,.8); backdrop-filter: blur(4px); }
+    .mbox.open { display: flex; }
+    .mbox .card-in { width: min(720px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-soft); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); }
+    .mbox .card-in .pic { min-height: 300px; display: grid; place-items: center; font-size: 90px; }
+    .mbox .card-in .pic img { width: 100%; height: 100%; object-fit: cover; }
+    .mbox .txt { padding: 34px 30px; }
+    .mbox .txt .date { font-family: var(--hand); font-size: 24px; color: var(--violet); }
+    .mbox .txt h3 { margin-top: 6px; font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+    .mbox .txt p { margin-top: 14px; color: var(--ink-soft); }
+    .mbox .close { position: absolute; top: 16px; right: 22px; color: #fff; font-size: 34px; }
+    @media (max-width: 700px) { .mbox .card-in { grid-template-columns: 1fr; } .album-inner { padding: 34px 18px 40px; } .album-inner::before { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <header class="page-head">
+      <div class="shell">
+        <p class="kicker rv">the photo album ·</p>
+        <h1 class="h1 rv">Little <em>moments.<svg class="scribble" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 C 60 6, 120 20, 180 10 S 270 8, 296 14 M20 20 C 90 14, 170 22, 260 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></em></h1>
+        <p class="lead rv">Stages, workshops, graduation gowns and two-day stalls. The memories behind the CV, pinned to one page. Tap any photo to read the story.</p>
+      </div>
+    </header>
+
+    <section style="padding-top:30px">
+      <div class="shell">
+        <div class="album rv">
+          <div class="album-inner"><div class="wall" id="wall"></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mbox" id="mbox" role="dialog" aria-modal="true" aria-label="Moment">
+    <button class="close" type="button" aria-label="Close">×</button>
+    <div class="card-in"><div class="pic" id="mb-pic"></div><div class="txt"><p class="date" id="mb-date"></p><h3 id="mb-title"></h3><p id="mb-text"></p></div></div>
+  </div>
+  <div id="site-footer"></div>
+
+  <script>
+    /* ==========================================================
+       GALLERY
+       To add a real photo: upload it to /images/gallery/ and set
+       img: '/images/gallery/your-photo.jpg' on the moment below.
+       Moments without a photo show a soft illustrated card.
+       ========================================================== */
+    const MOMENTS = [
+      { img: '/images/anika-hero-sm.jpg', tall: true, date: '2026', title: 'Soft heart, big plans', cap: 'saree, a rose and big dreams', text: 'My favourite portrait. Maroon saree, a single red rose and the quiet confidence of someone who knows what she wants next.', bg: '#e7ddf8', emo: '🌹' },
+      { date: 'sep 2026', title: 'Day one at ICL', cap: 'new desk, new chapter', text: 'Joined Intelligent Card Limited as a Marketing Executive. ICL makes SIM cards, bank cards and NFC tech in-house, with 10 million SIMs and 12 billion scratch cards produced so far. Alhamdulillah, this is just the beginning.', bg: '#d3dbf7', emo: '💳' },
+      { date: '2026', title: 'Graduation day', cap: 'BBA, done! 🎓', text: 'From late-night study sessions to every presentation, the Department of Marketing at BUBT shaped who I am. Thanks to my teachers, and to myself for believing in me.', bg: '#f3d9ec', emo: '🎓', tall: true },
+      { date: 'sep 2026', title: 'AI for Marketers Summit', cap: 'learning from Philip Kotler', text: 'Joined the live AI for Marketers Summit featuring Professor Philip Kotler. Marketing is changing fast, and I want to grow with it.', bg: '#d7eee2', emo: '🤖' },
+      { date: '30 aug 2025', title: 'LEAD Academy Town Hall 2025', cap: 'representing BUBT SWC', text: 'Represented BUBT Social Welfare Club at Krishibari Estates, Savar. Meaningful talks, inspiring mentors, and an amazing session on the design process.', bg: '#f6ecc2', emo: '🏛️' },
+      { date: '2026', title: 'GritQuest at BUBT', cap: 'passion, perseverance, achievement', text: 'A month-long program by BUBT Career Guidance with leaders from Syngenta and ACI. Real roadmaps for the corporate world, way beyond textbooks.', bg: '#e7ddf8', emo: '🧭' },
+      { date: '2025', title: 'TEDxUttara 2025', cap: 'campus ambassador ✨', text: 'Selected as Campus Ambassador for TEDxUttara 2025, representing BUBT and celebrating the Power of Possibility.', bg: '#f8dccd', emo: '🎤', tall: true },
+      { date: 'feb 2025', title: '21st February stall', cap: 'two days straight 💜', text: 'Volunteered at the Marketing Department\'s departmental stall for International Mother Language Day. Tired feet, full heart.', bg: '#f3d9ec', emo: '🌸' },
+      { date: '2025', title: 'Best Youth Ambassador', cap: 'YSSE family', text: 'Selected as Best Youth Ambassador at Youth School for Social Entrepreneurs, alongside Best Intern of the Business Development Department.', bg: '#d7eee2', emo: '🏅' },
+      { date: 'sep 2025', title: 'Rotaract Assembly 2025-26', cap: 'Rotaract Club of Dhaka Dynamic', text: 'Kicking off a new Rotary year with my Rotaract family. Service above self, always.', bg: '#d3dbf7', emo: '⚙️' },
+      { date: 'feb 2025', title: 'Youth Fest 2025', cap: 'volunteer squad', text: 'Volunteered at Youth Fest 2025 at BUBT. Preparation, teamwork and a lot of laughter.', bg: '#f6ecc2', emo: '🎪' },
+      { date: 'jan 2026', title: 'Life at PRAN-RFL', cap: 'learning on the floor', text: 'My merchandising internship at Chorka Textile. Samples, QC, order tracking and the great quality vs. cost puzzle.', bg: '#f8dccd', emo: '🧵' },
+    ];
+
+    const doodle = '<svg class="doodle" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#7a58c2" stroke-width="1.6" stroke-linecap="round"><path d="M20 30 C 30 20, 40 40, 50 30"/><path d="M160 120 C 170 110, 180 130, 190 120"/></g><g fill="#ffffff"><circle cx="170" cy="28" r="3"/><circle cx="30" cy="118" r="2.5"/><circle cx="150" cy="40" r="1.8"/></g><path d="M178 70 C 172 66, 171 61, 174 59 C 176 58, 178 59, 178.5 61 C 179 59, 181 58, 183 59 C 186 61, 185 66, 178 70 Z" fill="#8b5cf6" opacity=".6"/></svg>';
+    const tapes = ['#cbb8ef', '#f2a7c3', '#f6ecc2', '#d7eee2', '#d3dbf7'];
+    const wall = document.getElementById('wall');
+    wall.innerHTML = MOMENTS.map((m, i) => {
+      const rot = (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.8);
+      const pic = m.img ? `<img src="${m.img}" alt="${m.title}" loading="lazy">` : `${doodle}<span class="emo">${m.emo}</span>`;
+      return `<button type="button" class="moment rv${m.tall ? ' tall' : ''}" data-i="${i}" style="rotate:${rot}deg">
+        <figure class="polaroid"><span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:${-rot * 2}deg;background:${tapes[i % tapes.length]}"></span>
+          <div class="pic" style="background:${m.bg}">${pic}</div>
+          <figcaption><span class="date">${m.date}</span><span class="cap">${m.cap}</span></figcaption></figure></button>`;
+    }).join('');
+
+    const box = document.getElementById('mbox');
+    wall.addEventListener('click', (e) => {
+      const b = e.target.closest('.moment'); if (!b) return;
+      const m = MOMENTS[+b.dataset.i];
+      const pic = document.getElementById('mb-pic');
+      pic.style.background = m.bg;
+      pic.innerHTML = m.img ? `<img src="${m.img}" alt="${m.title}">` : m.emo;
+      document.getElementById('mb-date').textContent = m.date;
+      document.getElementById('mb-title').textContent = m.title;
+      document.getElementById('mb-text').textContent = m.text;
+      box.classList.add('open');
+    });
+    box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('close')) box.classList.remove('open'); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') box.classList.remove('open'); });
+  </script>
+</body>
+</html>
