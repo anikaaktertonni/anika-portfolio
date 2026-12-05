@@ -399,6 +399,32 @@
       });
       art.addEventListener('mouseleave', () => (w.style.transform = ''));
     })();
+
+    // portrait stickers (edit the list to move or swap them)
+    (function () {
+      const S = [
+        // [section number from top, sticker, caption, css position, rotation]
+        [2, 'teal', 'hi there! 👋', 'top:40px;right:2%', '7deg'],
+        [2, 'icl', 'day one at ICL!', 'bottom:30px;left:1%', '-8deg'],
+        [3, 'hibiscus', 'mwah 💜', 'top:20px;right:22%', '-6deg'],
+        [4, 'report', 'graduated! 🎓', 'bottom:-75px;right:0', '6deg'],
+        [5, 'bouquet', 'whimsical ✿', 'bottom:-10px;left:1%', '-7deg'],
+        [6, 'red-dress', 'drama break 📺', 'top:-20px;right:30%', '5deg'],
+        [6, 'rose', 'soft heart', 'bottom:-80px;left:1%', '-5deg'],
+        [7, 'palace', 'story time', 'bottom:-80px;right:0', '7deg'],
+        [8, 'skyblue', 'say hi 💜', 'top:30px;left:4%', '-8deg'],
+        [8, 'evening', 'see you soon!', 'top:10px;right:6%', '6deg'],
+      ];
+      const sections = document.querySelectorAll('main > section');
+      S.forEach(([i, img, cap, pos, rot], k) => {
+        const sec = sections[i]; if (!sec) return;
+        const el = document.createElement('div');
+        el.className = 'stk rv pop';
+        el.style.cssText = pos + ';--rot:' + rot + ';--dur:' + (4.5 + (k % 4) * 0.6) + 's;transition-delay:' + (k % 3) * 0.1 + 's';
+        el.innerHTML = '<div class="bob"><span class="cap">' + cap + '</span><img src="/images/stickers/' + img + '.webp" alt="" loading="lazy"></div>';
+        sec.appendChild(el);
+      });
+    })();
     // marquee words (edit freely)
     (function () {
       const words = ['brand storytelling', 'social media', 'content creation', 'market research', 'business development', 'event management', 'caption writing', 'k-drama marathons', 'borahae'];

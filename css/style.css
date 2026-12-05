@@ -545,3 +545,18 @@ html[data-theme='dark'] .marquee-track span { color: var(--ink); }
 .postcard .btn-paper:hover { border-color: #7a58c2; color: #5b3fa0; }
 .postcard .btn-ink { background: #2c2340; color: #fdfaff; box-shadow: 0 6px 0 -2px #7a58c2; }
 .postcard .sign { color: #5b3fa0; } .postcard .msg { color: #4d4266; } .postcard .hi, .postcard .line { color: #2c2340; }
+
+/* ---------- portrait stickers (home) ---------- */
+.stk { position: absolute; z-index: 4; width: clamp(74px, 9.5vw, 138px); rotate: var(--rot, -6deg); pointer-events: auto; }
+.stk .bob { animation: stkbob var(--dur, 5s) ease-in-out infinite; transition: transform .35s cubic-bezier(.2,.9,.3,1.4); filter: drop-shadow(0 10px 14px rgba(60,40,90,.28)); }
+.stk img { width: 100%; height: auto; display: block; }
+.stk:hover .bob { transform: scale(1.14) rotate(-7deg); animation-play-state: paused; }
+.stk .cap {
+  position: absolute; left: 50%; top: -4px; translate: -50% -100%; white-space: nowrap; rotate: -5deg;
+  font-family: var(--hand); font-size: 18px; line-height: 1; padding: 4px 11px; border-radius: 999px;
+  background: #fff; color: #5b3fa0; box-shadow: 0 4px 10px -4px rgba(60,40,90,.35); transition: transform .3s;
+}
+.stk:hover .cap { transform: scale(1.12) rotate(4deg); }
+@keyframes stkbob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@media (max-width: 700px) { .stk { width: 64px; } .stk .cap { font-size: 14px; padding: 3px 8px; } }
+@media (prefers-reduced-motion: reduce) { .stk .bob { animation: none; } }
