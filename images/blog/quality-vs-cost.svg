@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="A balance scale weighing quality against cost, with a spool of thread">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dccd"/><stop offset="1" stop-color="#f6ecc2"/></linearGradient>
+<pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity=".45"/></pattern></defs>
+<rect width="800" height="450" fill="url(#g)"/><rect width="800" height="450" fill="url(#d)"/>
+<g fill="#ffffff" opacity=".8"><path d="M690 70 c2 22 8 28 30 30 c-22 2 -28 8 -30 30 c-2 -22 -8 -28 -30 -30 c22 -2 28 -8 30 -30z"/><path d="M110 360 c1 12 4 15 16 16 c-12 1 -15 4 -16 16 c-1 -12 -4 -15 -16 -16 c12 -1 15 -4 16 -16z"/></g>
+<path d="M720 380 C 700 366, 696 352, 704 346 C 710 342, 716 345, 720 351 C 724 345, 730 342, 736 346 C 744 352, 740 366, 720 380 Z" fill="#7a58c2" opacity=".75"/>
+
+<g transform="translate(400 120)"><line x1="0" y1="0" x2="0" y2="230" stroke="#2c2340" stroke-width="7" stroke-linecap="round"/><line x1="-180" y1="20" x2="180" y2="-10" stroke="#2c2340" stroke-width="7" stroke-linecap="round"/>
+<path d="M-60 250 H60" stroke="#2c2340" stroke-width="7" stroke-linecap="round"/>
+<g transform="translate(-180 20)"><path d="M-60 60 Q0 100 60 60" fill="#cbb8ef" stroke="#2c2340" stroke-width="5"/><line x1="-50" y1="60" x2="0" y2="0" stroke="#2c2340" stroke-width="3"/><line x1="50" y1="60" x2="0" y2="0" stroke="#2c2340" stroke-width="3"/>
+<circle cx="0" cy="40" r="20" fill="#fffdf8" stroke="#2c2340" stroke-width="4"/><path d="M-8 40 h16 M0 32 v16" stroke="#7a58c2" stroke-width="4"/><text x="0" y="128" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#2c2340">quality</text></g>
+<g transform="translate(180 -10)"><path d="M-60 60 Q0 100 60 60" fill="#f7d9e6" stroke="#2c2340" stroke-width="5"/><line x1="-50" y1="60" x2="0" y2="0" stroke="#2c2340" stroke-width="3"/><line x1="50" y1="60" x2="0" y2="0" stroke="#2c2340" stroke-width="3"/>
+<text x="0" y="56" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="#2c2340">$</text><text x="0" y="128" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#2c2340">cost</text></g></g>
+<g transform="translate(110 300) rotate(-20)"><ellipse cx="0" cy="0" rx="34" ry="44" fill="#fffdf8" stroke="#2c2340" stroke-width="4"/><path d="M-30 -10 Q0 -20 30 -10 M-30 10 Q0 0 30 10" stroke="#cbb8ef" stroke-width="5" fill="none"/></g></svg>

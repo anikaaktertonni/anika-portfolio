@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Price tag reading BOGO crossed out, with the word trust">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d9e6"/><stop offset="1" stop-color="#cbb8ef"/></linearGradient>
+<pattern id="d" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#ffffff" opacity=".45"/></pattern></defs>
+<rect width="800" height="450" fill="url(#g)"/><rect width="800" height="450" fill="url(#d)"/>
+<g fill="#ffffff" opacity=".8"><path d="M690 70 c2 22 8 28 30 30 c-22 2 -28 8 -30 30 c-2 -22 -8 -28 -30 -30 c22 -2 28 -8 30 -30z"/><path d="M110 360 c1 12 4 15 16 16 c-12 1 -15 4 -16 16 c-1 -12 -4 -15 -16 -16 c12 -1 15 -4 16 -16z"/></g>
+<path d="M720 380 C 700 366, 696 352, 704 346 C 710 342, 716 345, 720 351 C 724 345, 730 342, 736 346 C 744 352, 740 366, 720 380 Z" fill="#7a58c2" opacity=".75"/>
+
+<g transform="translate(250 95) rotate(-10)"><path d="M0 40 L60 0 H220 V180 H60 L0 140 Z" fill="#fffdf8" stroke="#2c2340" stroke-width="5" stroke-linejoin="round"/><circle cx="45" cy="90" r="14" fill="#cbb8ef" stroke="#2c2340" stroke-width="4"/>
+<text x="140" y="85" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#2c2340">BOGO</text>
+<line x1="80" y1="70" x2="200" y2="70" stroke="#e05a7a" stroke-width="7" stroke-linecap="round"/><line x1="80" y1="75" x2="200" y2="75" stroke="#e05a7a" stroke-width="0"/>
+<text x="140" y="140" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="34" fill="#7a58c2">trust</text></g>
+<path d="M300 60 L470 200" stroke="#e05a7a" stroke-width="8" stroke-linecap="round" opacity=".85"/></svg>
