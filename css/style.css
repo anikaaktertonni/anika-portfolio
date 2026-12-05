@@ -617,3 +617,12 @@ html[data-theme='dark'] body::before {
 .chip:nth-child(even) { background: var(--blush); }
 .marquee-strip { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.3) 0 10px, transparent 10px 20px), linear-gradient(90deg, var(--lavender), #f2bcd3 50%, var(--lavender)); }
 html[data-theme='dark'] .marquee-strip { background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 10px, transparent 10px 20px), linear-gradient(90deg, var(--lavender), #8a4a72 50%, var(--lavender)); }
+/* about page mini stickers */
+.mini-stk { position: absolute; z-index: 1; width: 52px; rotate: var(--rot); pointer-events: none; z-index: 5;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px rgba(60,40,90,.25));
+  animation: stkbob 5s ease-in-out infinite; }
+.mini-stk svg { width: 100%; height: auto; display: block; }
+.mini-stk.is-word { width: auto; }
+.mini-word { display: inline-block; font-family: var(--hand); font-size: 19px; color: #5b3fa0; padding: 3px 12px; border-radius: 999px; white-space: nowrap; }
+@media (max-width: 700px) { .mini-stk { width: 40px; } .mini-word { font-size: 14px; padding: 2px 8px; } }
+@media (prefers-reduced-motion: reduce) { .mini-stk { animation: none; } }
