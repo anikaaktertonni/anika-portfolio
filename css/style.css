@@ -560,3 +560,5 @@ html[data-theme='dark'] .marquee-track span { color: var(--ink); }
 @keyframes stkbob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(2deg); } }
 @media (max-width: 700px) { .stk { width: 64px; } .stk .cap { font-size: 14px; padding: 3px 8px; } }
 @media (prefers-reduced-motion: reduce) { .stk .bob { animation: none; } }
+.post-card .thumb img, .post-hero img { width:100%; height:100%; object-fit:cover; display:block; }
+.post-hero { aspect-ratio: 16/7; overflow:hidden; }
