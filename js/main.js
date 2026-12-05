@@ -221,7 +221,7 @@ function copyButtons() {
 // ---- custom cursor (dot + ring), hearts on click ----
 function cursor() {
   if (!matchMedia('(pointer: fine)').matches) {
-    document.addEventListener('click', (e) => { if (e.target.closest('a,button,.polaroid,.moment')) hearts(e.clientX, e.clientY, 4); });
+    document.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') hearts(e.clientX, e.clientY, 5); }, { passive: true });
     return;
   }
   document.documentElement.classList.add('has-cursor');
