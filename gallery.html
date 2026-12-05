@@ -49,6 +49,26 @@
     .moment .date { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #857a9c; margin-bottom: 2px; }
     .moment .cap { font-family: var(--hand); font-size: 23px; color: #2c2340; line-height: 1.1; }
 
+    .solo-kicker { font-size: 26px; color: var(--violet, #7a58c2); margin: 0 0 18px; }
+    .wall.solo { margin-bottom: 30px; }
+    .wall.solo .moment .pic { aspect-ratio: 3 / 4; }
+    @media (max-width: 700px) {
+      .album { padding: 8px !important; margin-inline: -10px; }
+      .album-inner { padding: 26px 12px 30px !important; }
+      .wall { columns: 2; column-gap: 14px; }
+      .wall .moment { margin-bottom: 18px; rotate: 0deg !important; }
+      .wall .moment .polaroid { padding: 6px 6px 8px; }
+      .wall .moment .cap { font-size: 15px; }
+      .wall .moment .date { font-size: 8px; }
+      .wall.solo { columns: 1; }
+      .wall.solo .moment { margin: 0 -8px 34px; width: calc(100% + 16px); }
+      .wall.solo .moment:nth-child(odd) { rotate: -1.5deg !important; }
+      .wall.solo .moment:nth-child(even) { rotate: 1.5deg !important; }
+      .wall.solo .moment .polaroid { padding: 12px 12px 16px; }
+      .wall.solo .moment .pic { aspect-ratio: 4 / 5; }
+      .wall.solo .moment .cap { font-size: 26px; }
+      .wall.solo .moment .date { font-size: 11px; }
+    }
     .mbox { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(25,20,37,.8); backdrop-filter: blur(4px); }
     .mbox.open { display: flex; }
     .mbox .card-in { width: min(720px, 100%); display: grid; grid-template-columns: 1fr 1fr; background: var(--paper-soft); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-md); }
@@ -76,7 +96,7 @@
     <section style="padding-top:30px">
       <div class="shell">
         <div class="album">
-          <div class="album-inner"><div class="wall" id="wall"></div></div>
+          <div class="album-inner"><p class="solo-kicker hand">just me ·</p><div class="wall solo" id="solo"></div><p class="solo-kicker hand">moments &amp; people ·</p><div class="wall" id="wall"></div></div>
         </div>
       </div>
     </section>
@@ -180,8 +200,10 @@
 
     const doodle = '<svg class="doodle" viewBox="0 0 200 150" aria-hidden="true"><g fill="none" stroke="#7a58c2" stroke-width="1.6" stroke-linecap="round"><path d="M20 30 C 30 20, 40 40, 50 30"/><path d="M160 120 C 170 110, 180 130, 190 120"/></g><g fill="#ffffff"><circle cx="170" cy="28" r="3"/><circle cx="30" cy="118" r="2.5"/><circle cx="150" cy="40" r="1.8"/></g><path d="M178 70 C 172 66, 171 61, 174 59 C 176 58, 178 59, 178.5 61 C 179 59, 181 58, 183 59 C 186 61, 185 66, 178 70 Z" fill="#8b5cf6" opacity=".6"/></svg>';
     const tapes = ['#cbb8ef', '#f2a7c3', '#f6ecc2', '#d7eee2', '#d3dbf7'];
+    const SOLO = ['anika-hero-sm','teal-saree','blue-saree','beach-hibiscus','beach-red-dress','heritage-palace','photobooth-bouquet','evening-event','icl-office','internship-report'];
+    MOMENTS.sort((a, b) => (SOLO.includes(b.img) ? 1 : 0) - (SOLO.includes(a.img) ? 1 : 0));
     const wall = document.getElementById('wall');
-    wall.innerHTML = MOMENTS.map((m, i) => {
+    const render = (m, i) => {
       const rot = (i % 2 ? 1 : -1) * (1 + (i % 3) * 0.8);
       const src = m.root ? `/images/${m.img}.webp` : `/images/gallery/sm-${m.img}.webp`;
       const pic = `<img src="${src}" alt="${m.title}" loading="lazy">`;
@@ -189,10 +211,13 @@
         <figure class="polaroid"><span class="tape" style="top:-12px;left:50%;translate:-50% 0;rotate:${-rot * 2}deg;background:${tapes[i % tapes.length]}"></span>
           <div class="pic" style="background:var(--lilac)">${pic}</div>
           <figcaption><span class="date">${m.date}</span><span class="cap">${m.cap}</span></figcaption></figure></button>`;
-    }).join('');
+    };
+    const solo = SOLO.length;
+    document.getElementById('solo').innerHTML = MOMENTS.slice(0, solo).map((m, i) => render(m, i).replace('/sm-' + m.img, '/' + m.img)).join('');
+    wall.innerHTML = MOMENTS.slice(solo).map((m, i) => render(m, i + solo)).join('');
 
     const box = document.getElementById('mbox');
-    wall.addEventListener('click', (e) => {
+    const openMoment = (e) => {
       const b = e.target.closest('.moment'); if (!b) return;
       const m = MOMENTS[+b.dataset.i];
       const pic = document.getElementById('mb-pic');
@@ -202,7 +227,9 @@
       document.getElementById('mb-title').textContent = m.title;
       document.getElementById('mb-text').textContent = m.text;
       box.classList.add('open');
-    });
+    };
+    wall.addEventListener('click', openMoment);
+    document.getElementById('solo').addEventListener('click', openMoment);
     box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('close')) box.classList.remove('open'); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape') box.classList.remove('open'); });
   </script>
