@@ -10,4 +10,7 @@
   <url><loc>https://anikatonni.vercel.app/blog/beyond-bogo</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://anikatonni.vercel.app/blog/learning-how-to-learn</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://anikatonni.vercel.app/blog/quality-vs-cost</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anikatonni.vercel.app/projects</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anikatonni.vercel.app/projects/borahae-catch</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anikatonni.vercel.app/projects/memory-match</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

@@ -76,7 +76,7 @@ const LINKS = {
 
 const PAGES = [
   ['/', 'home'], ['/about', 'about'], ['/experience', 'experience'], ['/certificates', 'certificates'],
-  ['/gallery', 'gallery'], ['/blog', 'blog'], ['/contact', 'contact'],
+  ['/gallery', 'gallery'], ['/projects', 'projects'], ['/blog', 'blog'], ['/contact', 'contact'],
 ];
 
 // ---- theme (runs early so there is no flash) ----
@@ -91,6 +91,7 @@ function currentPath() {
   let p = location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
   if (p.startsWith('/blog')) return '/blog';
+  if (p.startsWith('/projects')) return '/projects';
   return p || '/';
 }
 

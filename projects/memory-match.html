@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purple Memory Match · a mini game by Anika Akter Toni</title>
+  <meta name="description" content="Purple Memory Match: flip the cards, find the pairs and beat the clock on Anika Akter Toni's site. Levels get bigger and sneakier, with a leaderboard.">
+  <meta name="theme-color" content="#f6f1fb">
+  <link rel="canonical" href="https://anikatonni.vercel.app/projects/memory-match">
+  <meta name="author" content="Anika Akter Toni">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="Purple Memory Match · a mini game by Anika Akter Toni">
+  <meta property="og:description" content="Purple Memory Match: flip the cards, find the pairs and beat the clock on Anika Akter Toni's site. Levels get bigger and sneakier, with a leaderboard.">
+  <meta property="og:url" content="https://anikatonni.vercel.app/projects/memory-match">
+  <meta property="og:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anika Akter Toni, Marketing Executive and brand storyteller">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Purple Memory Match · a mini game by Anika Akter Toni">
+  <meta name="twitter:description" content="Purple Memory Match: flip the cards, find the pairs and beat the clock on Anika Akter Toni's site. Levels get bigger and sneakier, with a leaderboard.">
+  <meta name="twitter:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/games.css">
+  <script src="/js/main.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="game-page">
+    <div class="shell">
+      <div class="game-top">
+        <div>
+          <a class="back" href="/projects#games">&larr; back to projects</a>
+          <h1>Purple <em>Memory Match</em></h1>
+        </div>
+        <p class="kicker" style="font-size:22px">a mini game · game no. 02</p>
+      </div>
+      <div class="game-layout">
+        <div class="stage mem-stage" id="stage">
+          <div class="tbar"><span id="h-tbar"></span></div>
+          <div class="hud">
+            <div class="grp">
+              <span class="pill"><small>score</small> <b id="h-score">0</b></span>
+              <span class="pill"><small>lvl</small> <b id="h-level">1</b></span>
+              <span class="pill"><small>pairs</small> <b id="h-pairs">0/6</b></span>
+              <span class="pill" id="h-combo-wrap"><small>combo</small> <b id="h-combo">x1</b></span>
+            </div>
+            <div class="grp">
+              <span class="pill" id="h-time-wrap">⏱ <b id="h-time">0:45</b></span>
+              <span class="pill"><small>moves</small> <b id="h-moves">0</b></span>
+              <button class="pill" id="mute" aria-label="sound on or off">🔊</button>
+              <button class="pill" id="pause" aria-label="pause">⏸</button>
+            </div>
+          </div>
+          <div class="board" id="board"></div>
+          <div class="hint-row"><button class="pill" id="hint">👀 peek ×1</button></div>
+          <div class="banner" id="banner"></div>
+          <div class="confetti" id="confetti"></div>
+
+          <div class="ov show" id="ov-start">
+            <div class="ov-box">
+              <p class="ov-kick">how good is your memory? ·</p>
+              <h2>Purple <em>Memory Match</em></h2>
+              <p>Peek at the cards, then flip them two at a time to find every pair before the clock runs out. Each level brings more cards, less time and a few sneaky tricks.</p>
+              <div class="stats"><span>7 levels + endless</span><span>combo up to x4</span><span>sneaky swaps 👀</span><span>shuffles 🌀</span></div>
+              <div class="row"><button class="gbtn" id="btn-start">▶ deal the cards</button></div>
+              <p class="saved" id="start-best"></p>
+            </div>
+          </div>
+          <div class="ov" id="ov-pause">
+            <div class="ov-box"><p class="ov-kick">no peeking ·</p><h2>Paused</h2><p>The cards are hiding until you come back.</p><div class="row"><button class="gbtn" id="btn-resume">▶ keep going</button></div></div>
+          </div>
+          <div class="ov" id="ov-level">
+            <div class="ov-box">
+              <p class="ov-kick">yay ·</p>
+              <h2 id="l-title">level cleared!</h2>
+              <div class="big" id="l-score">0</div>
+              <div class="stats" id="l-stats"></div>
+              <p class="saved" id="l-next"></p>
+              <div class="row"><button class="gbtn" id="btn-next">next level →</button></div>
+            </div>
+          </div>
+          <div class="ov" id="ov-over">
+            <div class="ov-box">
+              <p class="ov-kick">time's up ·</p>
+              <div class="big" id="o-score">0</div>
+              <span class="badge" id="o-rank"></span>
+              <div class="stats" id="o-stats"></div>
+              <p class="saved" id="o-best"></p>
+              <form class="name-form" id="o-form" autocomplete="off">
+                <input id="o-name" maxlength="16" placeholder="your name for the board" aria-label="your name">
+                <button class="gbtn" type="submit">save</button>
+              </form>
+              <p class="saved" id="o-saved"></p>
+              <div class="lb-wrap"><h4>top 10 · <small data-lb-note="memory" style="font-size:14px;opacity:.8"></small></h4><ol class="lb" id="o-lb"></ol></div>
+              <div class="row"><button class="gbtn" id="btn-again">↻ play again</button><a class="gbtn ghost" href="/projects/borahae-catch">try borahae catch →</a></div>
+            </div>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="lb-card">
+            <h4>🏆 Leaderboard</h4>
+            <p class="lb-note" data-lb-note="memory">loading...</p>
+            <ol class="lb" id="side-lb"></ol>
+          </div>
+          <div class="howto">
+            <h4>How to play</h4>
+            <ul>
+              <li><span>👀</span><span>Every level starts with a quick peek. Memorize!</span></li>
+              <li><span>🃏</span><span>Flip two cards. A match stays, a miss flips back</span></li>
+              <li><span>🔥</span><span>Matches in a row build a combo, up to x4</span></li>
+              <li><span>⏱</span><span>Clear the board before time runs out. Leftover seconds become bonus points</span></li>
+              <li><span>🌀</span><span>From level 4, cards swap places when you miss. From level 6, three misses in a row shuffle the board</span></li>
+              <li><span>💡</span><span>One peek per level shows every card for a second, for 150 points</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/leaderboard.js"></script>
+  <script src="/js/game-memory.js"></script>
+</body>
+</html>

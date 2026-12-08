@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borahae Catch · a mini game by Anika Akter Toni</title>
+  <meta name="description" content="Borahae Catch: a cozy purple arcade game on Anika Akter Toni's site. Catch falling hearts, dodge storm clouds, climb the levels and the leaderboard.">
+  <meta name="theme-color" content="#f6f1fb">
+  <link rel="canonical" href="https://anikatonni.vercel.app/projects/borahae-catch">
+  <meta name="author" content="Anika Akter Toni">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="Borahae Catch · a mini game by Anika Akter Toni">
+  <meta property="og:description" content="Borahae Catch: a cozy purple arcade game on Anika Akter Toni's site. Catch falling hearts, dodge storm clouds, climb the levels and the leaderboard.">
+  <meta property="og:url" content="https://anikatonni.vercel.app/projects/borahae-catch">
+  <meta property="og:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anika Akter Toni, Marketing Executive and brand storyteller">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Borahae Catch · a mini game by Anika Akter Toni">
+  <meta name="twitter:description" content="Borahae Catch: a cozy purple arcade game on Anika Akter Toni's site. Catch falling hearts, dodge storm clouds, climb the levels and the leaderboard.">
+  <meta name="twitter:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/games.css">
+  <script src="/js/main.js"></script>
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main class="game-page">
+    <div class="shell">
+      <div class="game-top">
+        <div>
+          <a class="back" href="/projects#games">&larr; back to projects</a>
+          <h1>Borahae <em>Catch</em></h1>
+        </div>
+        <p class="kicker" style="font-size:22px">a mini game · game no. 01</p>
+      </div>
+      <div class="game-layout">
+        <div class="stage" id="stage">
+          <canvas id="cv" aria-label="Borahae Catch game area"></canvas>
+          <div class="hud">
+            <div class="grp">
+              <span class="pill"><small>score</small> <b id="h-score">0</b></span>
+              <span class="pill"><small>lvl</small> <b id="h-level">1</b><span style="width:46px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;display:inline-block"><span id="h-prog" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#f7c9dc,#d8b4fe);transition:width .3s"></span></span></span>
+              <span class="pill" id="h-combo-wrap"><small>combo</small> <b id="h-combo">x1</b></span>
+            </div>
+            <div class="grp">
+              <span class="pill" id="h-lives" aria-label="lives">💜💜💜</span>
+              <button class="pill" id="mute" aria-label="sound on or off">🔊</button>
+              <button class="pill" id="pause" aria-label="pause">⏸</button>
+            </div>
+          </div>
+          <div class="hud" style="top:auto;bottom:10px;justify-content:center"><div class="grp" id="h-powers"></div></div>
+          <div class="banner" id="banner"></div>
+          <div class="confetti" id="confetti"></div>
+
+          <div class="ov show" id="ov-start">
+            <div class="ov-box">
+              <p class="ov-kick">tonight's show is about to start ·</p>
+              <h2>Borahae <em>Catch</em></h2>
+              <p>Help the little bear catch every bit of love falling from the sky. Dodge the grumpy storm clouds. Every 14 catches, the concert gets wilder.</p>
+              <div class="stats"><span>💜 +10</span><span>🎤 +15</span><span>💗 mochi +30</span><span>⭐ power-up</span><span>☁️ ⚡ avoid</span></div>
+              <div class="row"><button class="gbtn" id="btn-start">▶ start the show</button></div>
+              <p class="saved" id="start-best"></p>
+            </div>
+          </div>
+
+          <div class="ov" id="ov-pause">
+            <div class="ov-box">
+              <p class="ov-kick">intermission ·</p>
+              <h2>Paused</h2>
+              <p>Take a breath, sip some tea. The bear will wait.</p>
+              <div class="row"><button class="gbtn" id="btn-resume">▶ keep going</button></div>
+            </div>
+          </div>
+
+          <div class="ov" id="ov-over">
+            <div class="ov-box">
+              <p class="ov-kick">that's a wrap ·</p>
+              <div class="big" id="o-score">0</div>
+              <span class="badge" id="o-rank"></span>
+              <div class="stats" id="o-stats"></div>
+              <p class="saved" id="o-best"></p>
+              <form class="name-form" id="o-form" autocomplete="off">
+                <input id="o-name" maxlength="16" placeholder="your name for the board" aria-label="your name">
+                <button class="gbtn" type="submit">save</button>
+              </form>
+              <p class="saved" id="o-saved"></p>
+              <div class="lb-wrap"><h4>top 10 · <small data-lb-note="catch" style="font-size:14px;opacity:.8"></small></h4><ol class="lb" id="o-lb"></ol></div>
+              <div class="row"><button class="gbtn" id="btn-again">↻ play again</button><a class="gbtn ghost" href="/projects/memory-match">try memory match →</a></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="lb-card">
+            <h4>🏆 Leaderboard</h4>
+            <p class="lb-note" data-lb-note="catch">loading...</p>
+            <ol class="lb" id="side-lb"></ol>
+          </div>
+          <div class="howto">
+            <h4>How to play</h4>
+            <ul>
+              <li><span>🖱️</span><span>Move your mouse, or <kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></span></li>
+              <li><span>👆</span><span>On phone, drag anywhere on the stage</span></li>
+              <li><span>🔥</span><span>Catch in a row for combos, up to x4</span></li>
+              <li><span>⭐</span><span>Stars give a random power: magnet, slow motion, big basket, shield or double points</span></li>
+              <li><span>💔</span><span>Clouds and lightning cost a life. So do 6 missed hearts</span></li>
+              <li><span>⏸</span><span><kbd>P</kbd> to pause</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/leaderboard.js"></script>
+  <script src="/js/game-catch.js"></script>
+</body>
+</html>
