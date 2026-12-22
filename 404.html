@@ -4,20 +4,48 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page not found · Anika Akter Toni</title>
+  <meta name="description" content="This page does not exist on Anika Akter Toni's site. Head back home, read the notebook or play a little purple game instead.">
+  <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#f6f1fb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="Page not found · Anika Akter Toni">
+  <meta property="og:description" content="This page does not exist. Head back home, read the notebook or play a little purple game instead.">
+  <meta property="og:image" content="https://anikatonni.vercel.app/images/og-image.jpg">
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
   <script src="/js/main.js"></script>
+  <style>
+    .lost { min-height: 78vh; display: grid; place-items: center; text-align: center; padding: 130px 0 20px; }
+    .lost-card { position: relative; max-width: 620px; margin: 0 auto; padding: 46px 34px 40px 60px; border-radius: 6px; box-shadow: var(--shadow-md); rotate: -0.8deg; }
+    .lost-card .tape { top: -12px; left: 50%; translate: -50% 0; rotate: -3deg; }
+    .lost .bear { width: 132px; margin: 0 auto; }
+    .lost .big { font-family: var(--display); font-style: italic; font-size: clamp(76px, 16vw, 132px); line-height: .9; color: var(--violet); letter-spacing: -0.04em; }
+    .lost .big span { display: inline-block; color: var(--rose); animation: floaty 4s ease-in-out infinite; }
+    .lost h1 { margin-top: 8px; font-size: clamp(30px, 5vw, 46px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+    .lost h1 em { font-family: var(--display); font-weight: 400; color: var(--ink-soft); }
+    .lost p.lead { margin: 16px auto 0; line-height: 32px; }
+    .lost .ways { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .lost .tiny { margin-top: 22px; font-family: var(--hand); font-size: 22px; color: var(--muted); }
+    @media (max-width: 700px) { .lost-card { padding: 38px 20px 30px 32px; } }
+  </style>
 </head>
 <body>
   <div id="site-nav"></div>
-  <main class="shell" style="min-height:70vh;display:grid;place-items:center;text-align:center;padding-top:120px">
-    <div>
-      <div data-bear="sit" style="width:140px;margin:0 auto"></div>
-      <p class="kicker" style="margin-top:10px">oops ·</p>
-      <h1 class="h2">This page took a <em>drama break.</em></h1>
-      <p class="lead" style="margin:18px auto 0">The page you're looking for doesn't exist (yet). Let's get you back home.</p>
-      <p style="margin-top:26px"><a class="btn-ink" href="/">back to home 💜</a></p>
+  <main class="shell lost">
+    <div class="lost-card ruled">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="bear" data-bear="sit"></div>
+      <p class="big" aria-hidden="true">4<span>0</span>4</p>
+      <p class="kicker">oops ·</p>
+      <h1>This page took a <em>drama break.</em></h1>
+      <p class="lead">The page you are looking for does not exist (yet), or it moved somewhere cosier. Let's get you back on track.</p>
+      <div class="ways">
+        <a class="btn-ink" href="/">back to home 💜</a>
+        <a class="btn-paper" href="/blog">read the notebook</a>
+        <a class="btn-paper" href="/projects">play a mini game</a>
+      </div>
+      <p class="tiny">psst, the bear says hi ʕ•ᴥ•ʔ</p>
     </div>
   </main>
   <div id="site-footer"></div>

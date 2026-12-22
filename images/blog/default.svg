@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="A lavender notebook with a pink heart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe6fb"/>
+      <stop offset=".55" stop-color="#f6e4f0"/>
+      <stop offset="1" stop-color="#fbe3ea"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".1" r=".7">
+      <stop offset="0" stop-color="#cbb8ef" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#cbb8ef" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M0 39.5 H40" stroke="#7a58c2" stroke-opacity=".16" stroke-width="1.5"/>
+    </pattern>
+    <filter id="sh" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3c285a" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- confetti dots -->
+  <g fill="#b99cf2" opacity=".55">
+    <circle cx="110" cy="90" r="7"/><circle cx="1080" cy="520" r="9"/><circle cx="180" cy="540" r="5"/>
+    <circle cx="1010" cy="110" r="6"/><circle cx="70" cy="330" r="4"/><circle cx="1140" cy="300" r="5"/>
+  </g>
+  <g fill="#f2a7c3" opacity=".7">
+    <circle cx="240" cy="140" r="5"/><circle cx="960" cy="560" r="6"/><circle cx="1110" cy="190" r="4"/><circle cx="120" cy="460" r="6"/>
+  </g>
+  <!-- back page -->
+  <g transform="rotate(-6 600 315)" filter="url(#sh)">
+    <rect x="330" y="95" width="540" height="440" rx="10" fill="#f7d9e6"/>
+  </g>
+  <!-- notebook -->
+  <g transform="rotate(3 600 315)" filter="url(#sh)">
+    <rect x="335" y="90" width="530" height="450" rx="10" fill="#fffdfd"/>
+    <rect x="335" y="90" width="530" height="450" rx="10" fill="url(#lines)"/>
+    <path d="M420 90 V540" stroke="#d678a0" stroke-opacity=".5" stroke-width="3"/>
+    <!-- rings -->
+    <g fill="none" stroke="#9a8fae" stroke-width="5">
+      <rect x="312" y="130" width="50" height="20" rx="10"/><rect x="312" y="205" width="50" height="20" rx="10"/>
+      <rect x="312" y="280" width="50" height="20" rx="10"/><rect x="312" y="355" width="50" height="20" rx="10"/>
+      <rect x="312" y="430" width="50" height="20" rx="10"/><rect x="312" y="505" width="50" height="20" rx="10"/>
+    </g>
+    <!-- scribbled lines of "writing" -->
+    <g stroke-linecap="round" fill="none">
+      <path d="M455 170 C 520 160, 600 176, 700 166" stroke="#7a58c2" stroke-width="9" stroke-opacity=".75"/>
+      <path d="M455 230 H780" stroke="#cbb8ef" stroke-width="7"/>
+      <path d="M455 270 H740" stroke="#cbb8ef" stroke-width="7"/>
+      <path d="M455 310 H800" stroke="#cbb8ef" stroke-width="7"/>
+      <path d="M455 350 H700" stroke="#f2bcd3" stroke-width="7"/>
+      <path d="M455 390 H770" stroke="#cbb8ef" stroke-width="7"/>
+      <path d="M455 430 H640" stroke="#cbb8ef" stroke-width="7"/>
+    </g>
+    <!-- heart doodle -->
+    <path d="M760 500 C 718 470, 708 442, 724 428 C 738 416, 754 424, 760 438 C 766 424, 782 416, 796 428 C 812 442, 802 470, 760 500 Z" fill="#c9578a" opacity=".9"/>
+  </g>
+  <!-- washi tape -->
+  <g transform="rotate(-8 600 92)" opacity=".85">
+    <path d="M540 72 L668 76 L672 94 L666 112 L542 108 L536 90 Z" fill="#cbb8ef"/>
+  </g>
+  <!-- pencil -->
+  <g transform="rotate(-32 930 420)">
+    <rect x="860" y="408" width="190" height="26" rx="4" fill="#f6ecc2"/>
+    <rect x="1030" y="408" width="26" height="26" rx="4" fill="#f2a7c3"/>
+    <path d="M860 408 L826 421 L860 434 Z" fill="#e9d8c4"/>
+    <path d="M836 417 L826 421 L836 425 Z" fill="#2c2340"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#7a58c2">
+    <path d="M220 250 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" opacity=".55"/>
+    <path d="M985 250 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z" opacity=".5"/>
+  </g>
+</svg>

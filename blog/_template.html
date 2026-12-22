@@ -3,43 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 1. Change the title and description -->
-  <title>Your post title · Anika Akter Toni</title>
-  <meta name="description" content="One sentence about this post.">
+  <!-- TITLE: 50-60 chars incl. " · Anika Akter Toni" -->
+  <title>{{SEO_TITLE}} · Anika Akter Toni</title>
+  <!-- DESCRIPTION: 140-158 chars, includes the primary keyword naturally -->
+  <meta name="description" content="{{META_DESCRIPTION}}">
+  <meta name="keywords" content="{{KEYWORDS_COMMA_SEPARATED}}">
   <meta name="theme-color" content="#f6f1fb">
+  <link rel="canonical" href="https://anikatonni.vercel.app/blog/{{SLUG}}">
+  <meta name="author" content="Anika Akter Toni">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Anika Akter Toni">
+  <meta property="og:title" content="{{SEO_TITLE}}">
+  <meta property="og:description" content="{{META_DESCRIPTION}}">
+  <meta property="og:url" content="https://anikatonni.vercel.app/blog/{{SLUG}}">
+  <meta property="og:image" content="{{IMAGE_URL_1200}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{IMAGE_ALT}}">
+  <meta property="og:locale" content="en_US">
+  <meta property="article:published_time" content="{{DATE_ISO}}T10:00:00+06:00">
+  <meta property="article:modified_time" content="{{DATE_ISO}}T10:00:00+06:00">
+  <meta property="article:author" content="https://anikatonni.vercel.app/about">
+  <meta property="article:section" content="{{CATEGORY}}">
+  <!-- one article:tag line per tag -->
+  <meta property="article:tag" content="{{TAG}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{SEO_TITLE}}">
+  <meta name="twitter:description" content="{{META_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{IMAGE_URL_1200}}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://anikatonni.vercel.app/blog/{{SLUG}}#article",
+        "headline": "{{H1_TITLE}}",
+        "description": "{{META_DESCRIPTION}}",
+        "image": ["{{IMAGE_URL_1200}}"],
+        "datePublished": "{{DATE_ISO}}T10:00:00+06:00",
+        "dateModified": "{{DATE_ISO}}T10:00:00+06:00",
+        "wordCount": {{WORD_COUNT}},
+        "timeRequired": "PT{{MINUTES}}M",
+        "articleSection": "{{CATEGORY}}",
+        "keywords": ["{{KEYWORD}}", "..."],
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://anikatonni.vercel.app/blog/{{SLUG}}",
+        "author": {"@type": "Person", "@id": "https://anikatonni.vercel.app/#person", "name": "Anika Akter Toni", "url": "https://anikatonni.vercel.app/about", "jobTitle": "Marketing Executive"},
+        "publisher": {"@type": "Person", "@id": "https://anikatonni.vercel.app/#person", "name": "Anika Akter Toni"}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://anikatonni.vercel.app/"},
+          {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://anikatonni.vercel.app/blog"},
+          {"@type": "ListItem", "position": 3, "name": "{{H1_TITLE}}", "item": "https://anikatonni.vercel.app/blog/{{SLUG}}"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "{{FAQ_Q1}}", "acceptedAnswer": {"@type": "Answer", "text": "{{FAQ_A1}}"}}
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Anika's notebook" href="/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/blog.css">
   <script src="/js/main.js"></script>
+  <script src="/js/blog.js" defer></script>
 </head>
 <body>
-  <!-- the menu and footer appear automatically -->
   <div id="site-nav"></div>
   <main class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">home</a> <span>/</span> <a href="/blog">notebook</a> <span>/</span> <span aria-current="page">{{CATEGORY_LOWER}}</span></nav>
     <header class="post-head">
       <a class="back" href="/blog">← back to the notebook</a>
-      <!-- 2. Change the heading, date and topic -->
-      <h1>Your post title</h1>
-      <p class="meta">mon 2026 · 3 min read · topic</p>
+      <p class="post-cat">{{EMOJI}} {{CATEGORY_LOWER}}</p>
+      <h1>{{H1_TITLE}}</h1>
+      <p class="dek">{{ONE_SENTENCE_DEK}}</p>
+      <p class="meta"><time datetime="{{DATE_ISO}}">{{DATE_HUMAN_LOWER e.g. "nov 2026"}}</time> · {{MINUTES}} min read · {{CATEGORY_LOWER}}</p>
     </header>
 
-    <!-- optional cover image: put it in /images/blog/ -->
-    <figure class="post-hero"><img src="/images/blog/your-post-name.svg" alt="Describe the image"></figure>
+    <figure class="post-hero">
+      <img src="{{IMAGE_URL_1200}}" alt="{{IMAGE_ALT}}" width="1200" height="630" fetchpriority="high" onerror="this.onerror=null;this.src='/images/blog/default.svg'">
+      <figcaption>Photo: {{PHOTOGRAPHER}} on Unsplash</figcaption>
+    </figure>
 
-    <article class="prose ruled">
-      <!-- 3. Write the post. Use <p> for paragraphs, <h2> for sub-headings,
-              <blockquote> for a highlighted line, <ul><li> for lists,
-              <strong> for bold and <a href="..."> for links. -->
-      <p>First paragraph goes here.</p>
+    <!-- data-slug + data-tags are read by /js/blog.js (TOC, share bar, related posts) -->
+    <article class="prose ruled" data-slug="{{SLUG}}" data-tags="{{tag-one,tag-two,tag-three}}">
+      <p class="lede">{{OPENING_PARAGRAPH_WITH_PRIMARY_KEYWORD}}</p>
 
-      <blockquote>A line you want to stand out.</blockquote>
+      <h2 id="{{kebab-id}}">{{H2}}</h2>
+      <p>...</p>
 
-      <h2>A sub-heading</h2>
-      <p>More writing here.</p>
-      <ul>
-        <li>A point</li>
-        <li>Another point</li>
-      </ul>
+      <!-- Use these where they help:
+           <blockquote>a short, quotable line</blockquote>
+           <div class="takeaways"><h3>Key takeaways</h3><ul><li>...</li></ul></div>
+           <div class="callout"><strong>Try this:</strong> ...</div>
+           internal links: <a href="/experience">my experience</a>, <a href="/certificates">certificates</a>, <a href="/about">about me</a>, other posts at /blog/<slug> -->
 
+      <section class="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions people ask me</h2>
+        <details><summary>{{FAQ_Q1}}</summary><p>{{FAQ_A1}}</p></details>
+      </section>
+
+      <p>{{CLOSING_LINE_INVITING_A_REPLY}}</p>
       <p class="sign">Anika 💜</p>
     </article>
   </main>
