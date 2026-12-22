@@ -8,7 +8,7 @@
     <lastBuildDate>Fri, 18 Dec 2026 10:00:00 +0600</lastBuildDate>
     <atom:link href="https://anikatonni.vercel.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>https://anikatonni.vercel.app/images/og-image.jpg</url>
+      <url>https://anikatonni.vercel.app/images/og/page-blog.jpg</url>
       <title>Anika's notebook</title>
       <link>https://anikatonni.vercel.app/blog</link>
     </image>
@@ -23,7 +23,7 @@
       <category>volunteering</category>
       <category>careers</category>
       <category>leadership</category>
-      <enclosure url="https://images.unsplash.com/photo-1783028104792-8506735c0383?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/volunteering-made-me-job-ready.jpg" type="image/jpeg" length="96104"/>
     </item>
     <item>
       <title>B2B client meeting tips: what my first bank meetups taught me</title>
@@ -37,7 +37,7 @@
       <category>sales</category>
       <category>public speaking</category>
       <category>branding</category>
-      <enclosure url="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/first-b2b-client-meeting-lessons.jpg" type="image/jpeg" length="103262"/>
     </item>
     <item>
       <title>Prompt engineering for marketers: a practical GenAI guide from Dhaka</title>
@@ -50,7 +50,7 @@
       <category>ai</category>
       <category>marketing</category>
       <category>careers</category>
-      <enclosure url="https://images.unsplash.com/photo-1718241905916-1f9786324de9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/genai-prompting-for-marketers-bangladesh.jpg" type="image/jpeg" length="101452"/>
     </item>
     <item>
       <title>B2B prospecting tips for beginners: what building 70+ prospects taught me</title>
@@ -64,7 +64,7 @@
       <category>sales</category>
       <category>marketing</category>
       <category>careers</category>
-      <enclosure url="https://images.unsplash.com/photo-1762341110466-7d493b93ab4c?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/b2b-prospecting-for-beginners.jpg" type="image/jpeg" length="98306"/>
     </item>
     <item>
       <title>How to organize a free health camp: my Leo Club service project guide</title>
@@ -77,7 +77,7 @@
       <category>volunteering</category>
       <category>leadership</category>
       <category>campus life</category>
-      <enclosure url="https://images.unsplash.com/photo-1741597727884-1ecd051cadb4?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/leo-club-free-health-camp.jpg" type="image/jpeg" length="107717"/>
     </item>
     <item>
       <title>Rotaract leadership: 5 lessons I learned serving in Dhaka</title>
@@ -91,7 +91,7 @@
       <category>volunteering</category>
       <category>personal growth</category>
       <category>content</category>
-      <enclosure url="https://images.unsplash.com/photo-1758599668280-317754ffe1aa?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/rotaract-leadership-lessons.jpg" type="image/jpeg" length="92832"/>
     </item>
     <item>
       <title>Changing your dream career: how I went from a doctor dream to marketing</title>
@@ -104,7 +104,7 @@
       <category>personal growth</category>
       <category>careers</category>
       <category>marketing</category>
-      <enclosure url="https://images.unsplash.com/photo-1617361194384-1852022fe186?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/from-doctor-dream-to-marketing.jpg" type="image/jpeg" length="108342"/>
     </item>
     <item>
       <title>Campus ambassador tips: the playbook I wish I had in first year</title>
@@ -117,7 +117,7 @@
       <category>leadership</category>
       <category>careers</category>
       <category>branding</category>
-      <enclosure url="https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/campus-ambassador-playbook.jpg" type="image/jpeg" length="103178"/>
     </item>
     <item>
       <title>Virtual internship tips: how I became Best Intern of my department</title>
@@ -129,7 +129,7 @@
       <category>Careers</category>
       <category>internships</category>
       <category>personal growth</category>
-      <enclosure url="https://images.unsplash.com/photo-1499914485622-a88fac536970?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/how-i-became-best-intern-virtual-internship.jpg" type="image/jpeg" length="108354"/>
     </item>
     <item>
       <title>How to write social media captions people actually read</title>
@@ -141,43 +141,43 @@
       <category>Content</category>
       <category>social media</category>
       <category>marketing</category>
-      <enclosure url="https://images.unsplash.com/photo-1759156771079-6fef5b8d66c9?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/social-media-captions-that-convert.jpg" type="image/jpeg" length="100569"/>
     </item>
     <item>
       <title>Quality vs. cost: the tug-of-war on the production floor</title>
       <link>https://anikatonni.vercel.app/blog/quality-vs-cost</link>
       <guid isPermaLink="true">https://anikatonni.vercel.app/blog/quality-vs-cost</guid>
-      <description>Lessons from my merchandising internship at PRAN-RFL: how to meet a buyer's quality expectations at a locked FOB price without cutting corners.</description>
+      <description>Quality vs cost in garment merchandising: lessons from my PRAN-RFL Chorka Textile internship on sourcing, value engineering and honest buyer talks.</description>
       <pubDate>Fri, 10 Jul 2026 10:00:00 +0600</pubDate>
       <dc:creator>Anika Akter Toni</dc:creator>
       <category>Merchandising</category>
       <category>internships</category>
       <category>marketing</category>
       <category>careers</category>
-      <enclosure url="https://images.unsplash.com/photo-1542044801-30d3e45ae49a?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/quality-vs-cost.jpg" type="image/jpeg" length="99515"/>
     </item>
     <item>
       <title>Beyond BOGO: why discounts can't buy loyalty</title>
       <link>https://anikatonni.vercel.app/blog/beyond-bogo</link>
       <guid isPermaLink="true">https://anikatonni.vercel.app/blog/beyond-bogo</guid>
-      <description>Most Bangladeshi brands are stuck in a price war. Why discounts alone can't build customer loyalty, and what to build instead: trust, story and care.</description>
+      <description>How to build brand loyalty beyond discounts: why BOGO price wars hurt Bangladeshi brands, and five things that keep customers coming back instead.</description>
       <pubDate>Fri, 12 Jun 2026 10:00:00 +0600</pubDate>
       <dc:creator>Anika Akter Toni</dc:creator>
       <category>Branding</category>
       <category>marketing</category>
       <category>sales</category>
-      <enclosure url="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/beyond-bogo.jpg" type="image/jpeg" length="97828"/>
     </item>
     <item>
       <title>The most important skill of 2026: learning how to learn</title>
       <link>https://anikatonni.vercel.app/blog/learning-how-to-learn</link>
       <guid isPermaLink="true">https://anikatonni.vercel.app/blog/learning-how-to-learn</guid>
-      <description>Professional skills now expire in about five years. Why meta-learning, or learning how to learn, matters more than any job title, plus resources I use.</description>
+      <description>Learning how to learn is the most important career skill of 2026. How I keep upskilling through courses, GenAI and a simple monthly learning system.</description>
       <pubDate>Wed, 15 Apr 2026 10:00:00 +0600</pubDate>
       <dc:creator>Anika Akter Toni</dc:creator>
       <category>Careers</category>
       <category>personal growth</category>
-      <enclosure url="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" type="image/jpeg" length="0"/>
+      <enclosure url="https://anikatonni.vercel.app/images/og/learning-how-to-learn.jpg" type="image/jpeg" length="92337"/>
     </item>
   </channel>
 </rss>

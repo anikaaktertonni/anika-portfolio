@@ -7,6 +7,7 @@
     "description": "How volunteering helps your career: what four years of BUBT clubs, job fairs and campus events taught me, and how to put volunteering skills on your CV.",
     "excerpt": "Job fairs, carnivals, expos and a two-day stall taught me more about work than I expected. Here is the skill map, and how to show it on your CV.",
     "date": "2026-12-18",
+    "modified": "2026-12-18",
     "date_human": "dec 2026",
     "minutes": 6,
     "category": "Campus life",
@@ -19,7 +20,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1783028104792-8506735c0383?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1783028104792-8506735c0383?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Volunteers organising items under a blue tent, showing how volunteering helps your career"
+    "alt": "Volunteers organising items under a blue tent, showing how volunteering helps your career",
+    "photographer": "Hayes",
+    "og_image": "https://anikatonni.vercel.app/images/og/volunteering-made-me-job-ready.jpg"
   },
   {
     "slug": "first-b2b-client-meeting-lessons",
@@ -29,6 +32,7 @@
     "description": "B2B client meeting tips from my first bank meetups: how to prepare, listen more than you pitch, turn manufacturing strengths into value and follow up well.",
     "excerpt": "Preparation, listening and turning a factory's strengths into a story a client actually cares about: lessons from sitting at the table for the first time.",
     "date": "2026-12-10",
+    "modified": "2026-12-10",
     "date_human": "dec 2026",
     "minutes": 6,
     "category": "B2B marketing",
@@ -41,7 +45,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "A person gesturing during a B2B client meeting with a laptop on the table"
+    "alt": "A person gesturing during a B2B client meeting with a laptop on the table",
+    "photographer": "Headway",
+    "og_image": "https://anikatonni.vercel.app/images/og/first-b2b-client-meeting-lessons.jpg"
   },
   {
     "slug": "genai-prompting-for-marketers-bangladesh",
@@ -51,6 +57,7 @@
     "description": "Prompt engineering for marketers in Bangladesh: a simple prompt formula, real example prompts, fact-checking, brand voice and privacy rules for using GenAI.",
     "excerpt": "A simple prompt formula, the prompts I actually use at work, and the rules that keep AI helpful instead of harmful.",
     "date": "2026-11-30",
+    "modified": "2026-11-30",
     "date_human": "nov 2026",
     "minutes": 7,
     "category": "Marketing tech",
@@ -62,7 +69,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1718241905916-1f9786324de9?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1718241905916-1f9786324de9?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Glowing AI key on a black keyboard, a symbol of prompt engineering for marketers"
+    "alt": "Glowing AI key on a black keyboard, a symbol of prompt engineering for marketers",
+    "photographer": "BoliviaInteligente",
+    "og_image": "https://anikatonni.vercel.app/images/og/genai-prompting-for-marketers-bangladesh.jpg"
   },
   {
     "slug": "b2b-prospecting-for-beginners",
@@ -72,6 +81,7 @@
     "description": "Practical b2b prospecting tips for beginners: build an ideal customer profile, find decision makers in Bangladesh, organise a prospect sheet and follow up.",
     "excerpt": "A practical, honest guide to finding the right companies, the right people and the right reason to reach out, from my first months as a Marketing Executive.",
     "date": "2026-11-18",
+    "modified": "2026-11-18",
     "date_human": "nov 2026",
     "minutes": 7,
     "category": "B2B marketing",
@@ -84,7 +94,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1762341110466-7d493b93ab4c?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1762341110466-7d493b93ab4c?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "A woman working on a laptop with notebooks, building a B2B prospecting list"
+    "alt": "A woman working on a laptop with notebooks, building a B2B prospecting list",
+    "photographer": "Zulfugar Karimov",
+    "og_image": "https://anikatonni.vercel.app/images/og/b2b-prospecting-for-beginners.jpg"
   },
   {
     "slug": "leo-club-free-health-camp",
@@ -94,6 +106,7 @@
     "description": "How to organize a free health camp as a student: planning, roles, permissions, volunteers and respectful storytelling, from my Leo Club service project.",
     "excerpt": "What helping run a free health camp in October Service Month 2025 taught me about planning, people and service beyond the selfie.",
     "date": "2026-10-28",
+    "modified": "2026-10-28",
     "date_human": "oct 2026",
     "minutes": 6,
     "category": "Leadership & service",
@@ -105,7 +118,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1741597727884-1ecd051cadb4?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1741597727884-1ecd051cadb4?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Blood pressure monitor on a table, ready for a free health camp"
+    "alt": "Blood pressure monitor on a table, ready for a free health camp",
+    "photographer": "Tonmoy Iftekhar",
+    "og_image": "https://anikatonni.vercel.app/images/og/leo-club-free-health-camp.jpg"
   },
   {
     "slug": "rotaract-leadership-lessons",
@@ -115,6 +130,7 @@
     "description": "Rotaract leadership lessons from two years at Rotaract Club of Dhaka Dynamic: leading without a title, writing for a cause and turning service into skills.",
     "excerpt": "Two years, a lot of rallies, food drives and late-night captions at Rotaract Club of Dhaka Dynamic, and what they taught me about leading people.",
     "date": "2026-10-05",
+    "modified": "2026-10-05",
     "date_human": "oct 2026",
     "minutes": 7,
     "category": "Leadership & service",
@@ -127,7 +143,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1758599668280-317754ffe1aa?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1758599668280-317754ffe1aa?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Volunteers checking a clipboard together, a picture of Rotaract leadership in action"
+    "alt": "Volunteers checking a clipboard together, a picture of Rotaract leadership in action",
+    "photographer": "Vitaly Gariev",
+    "og_image": "https://anikatonni.vercel.app/images/og/rotaract-leadership-lessons.jpg"
   },
   {
     "slug": "from-doctor-dream-to-marketing",
@@ -137,6 +155,7 @@
     "description": "Changing your dream career is hard. My honest story of letting go of becoming a doctor, moving to Dhaka and finding my place in marketing, plus advice.",
     "excerpt": "My only childhood dream closed. Here is how I found a new one, and what I wish someone had told me back then.",
     "date": "2026-09-28",
+    "modified": "2026-09-28",
     "date_human": "sep 2026",
     "minutes": 7,
     "category": "Personal",
@@ -148,7 +167,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1617361194384-1852022fe186?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1617361194384-1852022fe186?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "A winding path through mossy trees in golden light, a symbol of changing your dream career"
+    "alt": "A winding path through mossy trees in golden light, a symbol of changing your dream career",
+    "photographer": "Mario Dobelmann",
+    "og_image": "https://anikatonni.vercel.app/images/og/from-doctor-dream-to-marketing.jpg"
   },
   {
     "slug": "campus-ambassador-playbook",
@@ -158,6 +179,7 @@
     "description": "Campus ambassador tips from six roles, TEDxUttara to YSSE: how to pick roles, promote without spamming, track results and turn it all into a strong CV story.",
     "excerpt": "Six ambassador roles taught me how to promote without being annoying, earn trust on campus and turn \"I shared some posts\" into a real career story.",
     "date": "2026-09-14",
+    "modified": "2026-09-14",
     "date_human": "sep 2026",
     "minutes": 6,
     "category": "Campus life",
@@ -170,7 +192,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1758270704763-22072a90d3b6?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "University students talking and laughing in a lecture hall, the audience behind every campus ambassador tip"
+    "alt": "University students talking and laughing in a lecture hall, the audience behind every campus ambassador tip",
+    "photographer": "Vitaly Gariev",
+    "og_image": "https://anikatonni.vercel.app/images/og/campus-ambassador-playbook.jpg"
   },
   {
     "slug": "how-i-became-best-intern-virtual-internship",
@@ -180,6 +204,7 @@
     "description": "Virtual internship tips from my time as Best Intern of the BD Department at YSSE: how to over-communicate, own outcomes and stand out when you work remotely.",
     "excerpt": "Nobody could see me working, so I learned to make my work visible. Here are the habits that turned a remote internship into my proudest award.",
     "date": "2026-08-20",
+    "modified": "2026-08-20",
     "date_human": "aug 2026",
     "minutes": 6,
     "category": "Careers",
@@ -191,7 +216,9 @@
     ],
     "image": "https://images.unsplash.com/photo-1499914485622-a88fac536970?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1499914485622-a88fac536970?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Intern working on a laptop at home, putting virtual internship tips into practice"
+    "alt": "Intern working on a laptop at home, putting virtual internship tips into practice",
+    "photographer": "Christin Hume",
+    "og_image": "https://anikatonni.vercel.app/images/og/how-i-became-best-intern-virtual-internship.jpg"
   },
   {
     "slug": "social-media-captions-that-convert",
@@ -201,6 +228,7 @@
     "description": "How to write social media captions people actually read: hooks, structure, Bangla vs English, CTAs, hashtags and a weekly calendar, from a caption writer.",
     "excerpt": "Hooks, structure, Banglish, CTAs and a simple weekly calendar: the caption habits I built as a social media manager in Dhaka.",
     "date": "2026-08-05",
+    "modified": "2026-08-05",
     "date_human": "aug 2026",
     "minutes": 7,
     "category": "Content",
@@ -212,18 +240,21 @@
     ],
     "image": "https://images.unsplash.com/photo-1759156771079-6fef5b8d66c9?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1759156771079-6fef5b8d66c9?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Laptop, phone and notebook on a wooden desk, ready for learning how to write social media captions"
+    "alt": "Laptop, phone and notebook on a wooden desk, ready for learning how to write social media captions",
+    "photographer": "Jakub Żerdzicki",
+    "og_image": "https://anikatonni.vercel.app/images/og/social-media-captions-that-convert.jpg"
   },
   {
     "slug": "quality-vs-cost",
     "url": "/blog/quality-vs-cost",
     "permalink": "https://anikatonni.vercel.app/blog/quality-vs-cost",
     "title": "Quality vs. cost: the tug-of-war on the production floor",
-    "description": "Lessons from my merchandising internship at PRAN-RFL: how to meet a buyer's quality expectations at a locked FOB price without cutting corners.",
+    "description": "Quality vs cost in garment merchandising: lessons from my PRAN-RFL Chorka Textile internship on sourcing, value engineering and honest buyer talks.",
     "excerpt": "Premium hand-feel, locked FOB price. Here's how I learned to engineer value instead of cutting corners.",
     "date": "2026-07-10",
+    "modified": "2026-12-23",
     "date_human": "jul 2026",
-    "minutes": 4,
+    "minutes": 5,
     "category": "Merchandising",
     "emoji": "🧵",
     "tags": [
@@ -233,18 +264,21 @@
     ],
     "image": "https://images.unsplash.com/photo-1542044801-30d3e45ae49a?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1542044801-30d3e45ae49a?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Colourful spools of thread in a textile factory"
+    "alt": "Colourful spools of thread in a textile factory",
+    "photographer": "",
+    "og_image": "https://anikatonni.vercel.app/images/og/quality-vs-cost.jpg"
   },
   {
     "slug": "beyond-bogo",
     "url": "/blog/beyond-bogo",
     "permalink": "https://anikatonni.vercel.app/blog/beyond-bogo",
     "title": "Beyond BOGO: why discounts can't buy loyalty",
-    "description": "Most Bangladeshi brands are stuck in a price war. Why discounts alone can't build customer loyalty, and what to build instead: trust, story and care.",
+    "description": "How to build brand loyalty beyond discounts: why BOGO price wars hurt Bangladeshi brands, and five things that keep customers coming back instead.",
     "excerpt": "Most local brands are stuck in a price war. Real marketing builds enough trust that customers stop bargaining.",
     "date": "2026-06-12",
+    "modified": "2026-12-23",
     "date_human": "jun 2026",
-    "minutes": 4,
+    "minutes": 5,
     "category": "Branding",
     "emoji": "🏷️",
     "tags": [
@@ -254,18 +288,21 @@
     ],
     "image": "https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "Sale sign and shopping bags"
+    "alt": "Sale sign and shopping bags",
+    "photographer": "",
+    "og_image": "https://anikatonni.vercel.app/images/og/beyond-bogo.jpg"
   },
   {
     "slug": "learning-how-to-learn",
     "url": "/blog/learning-how-to-learn",
     "permalink": "https://anikatonni.vercel.app/blog/learning-how-to-learn",
     "title": "The most important skill of 2026: learning how to learn",
-    "description": "Professional skills now expire in about five years. Why meta-learning, or learning how to learn, matters more than any job title, plus resources I use.",
-    "excerpt": "Skills now expire in about five years. Titles fade, but the habit of learning keeps you relevant.",
+    "description": "Learning how to learn is the most important career skill of 2026. How I keep upskilling through courses, GenAI and a simple monthly learning system.",
+    "excerpt": "Skills seem to change faster every year. Titles fade, but the habit of learning keeps you relevant.",
     "date": "2026-04-15",
+    "modified": "2026-12-23",
     "date_human": "apr 2026",
-    "minutes": 3,
+    "minutes": 5,
     "category": "Careers",
     "emoji": "📚",
     "tags": [
@@ -274,6 +311,8 @@
     ],
     "image": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1200&h=630&q=75",
     "thumb": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&h=450&q=75",
-    "alt": "An open book on a desk"
+    "alt": "An open book on a desk",
+    "photographer": "",
+    "og_image": "https://anikatonni.vercel.app/images/og/learning-how-to-learn.jpg"
   }
 ]

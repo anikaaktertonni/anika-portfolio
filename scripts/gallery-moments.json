@@ -1,0 +1,796 @@
+{
+ "solo_order": [
+  "anika-hero-sm",
+  "evening-event",
+  "teal-saree",
+  "blue-saree",
+  "beach-hibiscus",
+  "beach-red-dress",
+  "heritage-palace",
+  "photobooth-bouquet",
+  "icl-office",
+  "internship-report"
+ ],
+ "moments": [
+  {
+   "img": "anika-hero-sm",
+   "src": "anika-hero",
+   "tall": true,
+   "date": "2026",
+   "title": "Soft heart, big plans",
+   "cap": "saree, a rose and big dreams",
+   "text": "My favourite portrait. A maroon saree, a single red rose and the quiet confidence of someone who knows what she wants next.",
+   "cat": "me"
+  },
+  {
+   "img": "bubt-job-fair",
+   "tall": false,
+   "date": "2025",
+   "title": "BUBT Job Fair 2025",
+   "cap": "volunteer squad",
+   "text": "Volunteered at BUBT Job Fair 2025 by the Career Guidance Office, helping everything run smoothly while connecting students with employers.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "youth-fest-broom",
+   "tall": true,
+   "date": "feb 2025",
+   "title": "Youth Fest 2025",
+   "cap": "cap on, broom ready",
+   "text": "Representing the Marketing department at BUBT Youth Fest 2025. Clean campus, full heart.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "youth-fest-group",
+   "tall": false,
+   "date": "feb 2025",
+   "title": "Youth Fest family photo",
+   "cap": "team BUBT",
+   "text": "The whole Youth Fest 2025 volunteer team in front of BUBT.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "vitamin-a-team",
+   "tall": false,
+   "date": "15 mar 2025",
+   "title": "Vitamin A Capsule Project",
+   "cap": "Rotaract for healthier kids",
+   "text": "Rotaract Club of Dhaka Dynamic distributed Vitamin A capsules to children, for a healthier next generation.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "vitamin-a-desk",
+   "tall": false,
+   "date": "15 mar 2025",
+   "title": "At the capsule desk",
+   "cap": "project day",
+   "text": "Running the Vitamin A distribution desk with fellow Rotaractors.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "icl-office",
+   "tall": true,
+   "date": "sep 2026",
+   "title": "Day one at ICL",
+   "cap": "new desk, new chapter",
+   "text": "Joined Intelligent Card Limited as a Marketing Executive. ICL makes SIM, bank and NFC cards completely in-house, with 10 million SIMs and 12 billion scratch cards produced so far. Alhamdulillah, this is just the beginning.",
+   "cat": "work"
+  },
+  {
+   "img": "icl-workspace",
+   "tall": false,
+   "date": "dec 2026",
+   "title": "My ICL workspace",
+   "cap": "team, laptops, good energy",
+   "text": "A snapshot of my productive workspace at ICL. Brainstorms or heads-down work, the right space and the right team make all the difference.",
+   "cat": "work"
+  },
+  {
+   "img": "leo-health-camp",
+   "tall": false,
+   "date": "7 oct 2025",
+   "title": "Free health camp",
+   "cap": "Leo October Service Month",
+   "text": "Free diabetes, blood pressure and weight check-ups with Leo Club of Dhaka Platinum Unique. We serve not for recognition, but from the heart.",
+   "cat": "clubs",
+   "story": "leo-club-free-health-camp"
+  },
+  {
+   "img": "polio-day-rally",
+   "tall": false,
+   "date": "24 oct 2025",
+   "title": "World Polio Day rally",
+   "cap": "End Polio Now!",
+   "text": "A polio awareness rally at Mirpur-1, jointly organised by Rotaract Club of Dhaka Dynamic and Rotaract Club of Dhaka Udayan.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "food-distribution",
+   "tall": false,
+   "date": "19 aug 2025",
+   "title": "World Humanitarian Day",
+   "cap": "food for rickshaw pullers",
+   "text": "Rotaract Club of Dhaka Dynamic handed out food packets and water to hardworking rickshaw pullers near BUBT, Rupnagar.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "mosquito-day-cleanup",
+   "tall": true,
+   "date": "20 aug 2025",
+   "title": "World Mosquito Day",
+   "cap": "gloves on, bags out",
+   "text": "Cleaning our surroundings, removing stagnant water and clearing waste with Rotaract Club of Dhaka Dynamic.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "collar-handover-anthem",
+   "tall": false,
+   "date": "2025",
+   "title": "Collar handover & year launch",
+   "cap": "leading the national anthem",
+   "text": "At Rotaract Club of Dhaka Dynamic's 54th Regular Meeting and Collar Handover, I had the special honour of leading the National Anthem.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "dhaka-fort-award",
+   "tall": false,
+   "date": "2025",
+   "title": "Winner, club service segment",
+   "cap": "Rotaract Club of Dhaka Fort",
+   "text": "Attended Rotaract Club of Dhaka Fort's 525th Regular Meeting as Content Writer of Dhaka Dynamic and won the club service segment.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "dhaka-fort-speaking",
+   "tall": true,
+   "date": "2025",
+   "title": "Mic in hand",
+   "cap": "fellowship through service",
+   "text": "Speaking at the Dhaka Fort meeting. Fellowship through service, always.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "udayan-attendance-award",
+   "tall": false,
+   "date": "2025",
+   "title": "100% attendance award",
+   "cap": "and a raffle win!",
+   "text": "At Rotaract Club of Dhaka Udayan's 37th Installation, our club won the 100% attendance award, and I won the raffle draw.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "rotary-ilts-2025",
+   "tall": false,
+   "date": "2025",
+   "title": "Rotary ILTS 2025",
+   "cap": "incoming leaders training",
+   "text": "Proud to represent Rotaract Club of Dhaka Dynamic at Rotary Incoming Leaders Training Seminar 2025.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "swc-donor-booth",
+   "tall": false,
+   "date": "2025",
+   "title": "Blood donor registration",
+   "cap": "BUBT Social Welfare Club booth",
+   "text": "Volunteering at the SWC's four-day Volunteer & Blood Donor Registration drive. So many first-time donors stepped forward.",
+   "cat": "clubs",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "swc-donor-booth-2",
+   "tall": false,
+   "date": "2025",
+   "title": "Booth duty",
+   "cap": "one drop saves a life",
+   "text": "Signing up new donors and volunteers at the booth.",
+   "cat": "clubs",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "skill-catalyst-core-team",
+   "tall": true,
+   "date": "2025",
+   "title": "Skill Catalyst Core Team",
+   "cap": "content, corporate affairs & branding",
+   "text": "Joined the Skill Catalyst Bangladesh Core Team as Content Writer & Corporate Affairs and Branding Expert.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "impact-talk-2025",
+   "tall": true,
+   "date": "10 may 2025",
+   "title": "Impact Talk 2025",
+   "cap": "representing YSSE",
+   "text": "Represented YSSE at Impact Talk 2025 by Bloodman, The Daily Star and Keeron, with speakers from UNDP, Plan International, Grameen Digital and ActionAid.",
+   "cat": "work"
+  },
+  {
+   "img": "creative-it-career-fest",
+   "tall": true,
+   "date": "2025",
+   "title": "Creative IT Career Fest 2025",
+   "cap": "network, learn, grow",
+   "text": "Insights from industry leaders in frontier technology, digital business and creative careers. A true win-win day.",
+   "cat": "work"
+  },
+  {
+   "img": "career-fest-friends",
+   "tall": false,
+   "date": "2025",
+   "title": "Career Fest crew",
+   "cap": "front row energy",
+   "text": "With friends at Creative IT Career Fest 2025.",
+   "cat": "work"
+  },
+  {
+   "img": "polio-day-selfie",
+   "tall": false,
+   "date": "24 oct 2025",
+   "title": "Rally squad",
+   "cap": "after the polio walk",
+   "text": "A quick selfie with fellow Rotaractors after the World Polio Day rally.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "mosquito-day-drain",
+   "tall": true,
+   "date": "20 aug 2025",
+   "title": "Clearing the drains",
+   "cap": "no stagnant water allowed",
+   "text": "Unclogging drains to stop mosquitoes breeding, on World Mosquito Day.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "ilc-registration",
+   "tall": false,
+   "date": "2025",
+   "title": "ILC 1.0 registration campaign",
+   "cap": "have you registered?",
+   "text": "Featured in the International Leadership Competition 1.0 registration campaign for BUBT.",
+   "cat": "campus"
+  },
+  {
+   "img": "ekusher-hashi-face-paint",
+   "tall": false,
+   "date": "21 feb 2025",
+   "title": "Ekusher Hashi",
+   "cap": "painting smiles on Ekushe",
+   "text": "Free face painting for children at Shaheed Minar, Mirpur on International Mother Language Day, with Rotaract Club of Dhaka Dynamic.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "ekusher-hashi-team",
+   "tall": false,
+   "date": "21 feb 2025",
+   "title": "Team Ekusher Hashi",
+   "cap": "Rotaract at Shaheed Minar",
+   "text": "The Rotaract Club of Dhaka Dynamic team behind Ekusher Hashi, at Shaheed Minar, Road 9, Mirpur.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "ekusher-hashi-wide",
+   "tall": false,
+   "date": "21 feb 2025",
+   "title": "Little faces, big smiles",
+   "cap": "colours of Ekushe",
+   "text": "Kids lining up for face paint in the colours of the flag. One of my favourite service days.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "marketing-carnival-finale",
+   "tall": false,
+   "date": "25 nov 2025",
+   "title": "Marketing Carnival grand finale",
+   "cap": "closing my student chapter",
+   "text": "The Grand Finale of Marketing Carnival felt like the perfect closing chapter of my marketing student life, with creative competitions and industry insights from Sk. AL Arifin and Md. Shafiqul Islam Tushar.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "industry-visit-factory",
+   "tall": false,
+   "date": "17 nov 2025",
+   "title": "Industry visit",
+   "cap": "gowns on, notebooks out",
+   "text": "Marketing Carnival industry visit. Hairnets, gowns and real-world lessons straight from the factory floor.",
+   "cat": "campus"
+  },
+  {
+   "img": "industry-visit-ride",
+   "tall": true,
+   "date": "17 nov 2025",
+   "title": "A four-seater ride",
+   "cap": "industry visit, fun edition",
+   "text": "A cycle-cart break with friends during the Marketing Carnival industry visit.",
+   "cat": "campus"
+  },
+  {
+   "img": "industry-visit-faculty",
+   "tall": false,
+   "date": "17 nov 2025",
+   "title": "With our teachers",
+   "cap": "industry visit selfie",
+   "text": "A sunny selfie with faculty and friends at the industry visit.",
+   "cat": "campus"
+  },
+  {
+   "img": "bizz-expo-organizer",
+   "tall": true,
+   "date": "16 nov 2025",
+   "title": "Organizer, Bizz Expo 2025",
+   "cap": "BizzMaster Season 2",
+   "text": "Organizing Bizz Expo 2025 with BUBT Business Club. Young entrepreneurs, creative products and great energy all evening.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "bizz-expo-board",
+   "tall": false,
+   "date": "16 nov 2025",
+   "title": "The comment wall",
+   "cap": "guests left their notes",
+   "text": "Guests at Bizz Expo left thoughtful (and funny) notes on the board. I had to add mine too.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "grid-quest-guest",
+   "tall": true,
+   "date": "2025",
+   "title": "Grid Quest at BUBT",
+   "cap": "volunteer day with a special guest",
+   "text": "Volunteered at Grid Quest, where the special guest session was engaging and insightful. Key takeaways: manage time better, pitch with clarity, and interact openly with everyone.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "grid-quest-desk",
+   "tall": false,
+   "date": "2025",
+   "title": "Grid Quest registration desk",
+   "cap": "lanyards & welcomes",
+   "text": "Running the Grid Quest registration desk with the team.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "gritquest-group",
+   "tall": false,
+   "date": "2026",
+   "title": "GritQuest",
+   "cap": "passion, perseverance, achievement",
+   "text": "A month-long program by BUBT Career Guidance with leaders from Syngenta and ACI. A real roadmap for the corporate world.",
+   "cat": "campus"
+  },
+  {
+   "img": "creative-it-ca-kit",
+   "tall": false,
+   "date": "apr 2025",
+   "title": "Creative IT Campus Ambassador",
+   "cap": "the welcome kit!",
+   "text": "Appointment letter, ID card and lanyard. Officially a Campus Ambassador for Creative IT Institute from 21 April 2025.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "skill-catalyst-ca",
+   "tall": false,
+   "date": "2025",
+   "title": "Skill Catalyst Campus Ambassador",
+   "cap": "empowering through knowledge",
+   "text": "Representing BUBT as a Campus Ambassador for Skill Catalyst Bangladesh.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ilc-campus-associate",
+   "tall": false,
+   "date": "2025",
+   "title": "International Leadership Competition",
+   "cap": "university campus associate",
+   "text": "Executive Member and University Campus Associate for International Leadership Competition 1.0 by Youth Skill Development Institute Trust.",
+   "cat": "work"
+  },
+  {
+   "img": "leo-green-bay-coordinator",
+   "tall": false,
+   "date": "2024-25",
+   "title": "First Leo chapter",
+   "cap": "Leo Club of Dhaka Green Bay",
+   "text": "Introduced as Sister Leo Coordinator of Leo Club of Dhaka Green Bay for 2024-25, before moving on to Platinum Unique.",
+   "cat": "clubs",
+   "story": "leo-club-free-health-camp"
+  },
+  {
+   "img": "leo-green-bay-event",
+   "tall": false,
+   "date": "2025",
+   "title": "A Leo evening",
+   "cap": "Green Bay family",
+   "text": "At a Leo Club of Dhaka Green Bay gathering.",
+   "cat": "clubs",
+   "story": "leo-club-free-health-camp"
+  },
+  {
+   "img": "rotaract-womens-day",
+   "tall": false,
+   "date": "8 mar 2025",
+   "title": "International Women's Day",
+   "cap": "Rotaract women",
+   "text": "Featured with the women of Rotaract Club of Dhaka Dynamic on International Women's Day.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "rotaract-content-writer",
+   "tall": false,
+   "date": "2025-26",
+   "title": "Rotaract Executive Committee",
+   "cap": "Content Writer, 2025-26",
+   "text": "Officially part of the Rotaract Club of Dhaka Dynamic Executive Committee 2025-26 as Content Writer.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "ysse-intern-of-month",
+   "tall": false,
+   "date": "apr 2025",
+   "title": "Intern of the Month",
+   "cap": "YSSE business development",
+   "text": "Named Intern of the Month for April 2025 in the YSSE Business Development Department.",
+   "cat": "work",
+   "story": "how-i-became-best-intern-virtual-internship"
+  },
+  {
+   "img": "ysse-ambassador-of-month",
+   "tall": false,
+   "date": "apr 2025",
+   "title": "Ambassador of the Month",
+   "cap": "same month, double win",
+   "text": "Also named YSSE Ambassador of the Month for April 2025, representing BUBT.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ysse-10-years-award",
+   "tall": false,
+   "date": "feb 2025",
+   "title": "YSSE: a decade of social entrepreneurship",
+   "cap": "recognised on stage",
+   "text": "Receiving recognition at YSSE's 10th anniversary celebration.",
+   "cat": "work"
+  },
+  {
+   "img": "campus-selfie",
+   "tall": false,
+   "date": "2025",
+   "title": "Campus crew",
+   "cap": "BUBT corridors & best people",
+   "text": "A quick selfie with friends between classes at BUBT.",
+   "cat": "campus"
+  },
+  {
+   "img": "ysse-best-contributor",
+   "tall": false,
+   "date": "2025",
+   "title": "Best Contributor of the Week",
+   "cap": "consistency pays off",
+   "text": "Recognised by YSSE Business Development as Best Contributor of the Week for effort, creativity and a positive attitude.",
+   "cat": "work",
+   "story": "how-i-became-best-intern-virtual-internship"
+  },
+  {
+   "img": "teal-saree",
+   "tall": true,
+   "date": "2025",
+   "title": "Teal & yellow",
+   "cap": "saree season",
+   "text": "Teal saree, oxidised jewellery and a calm smile. A favourite.",
+   "cat": "me"
+  },
+  {
+   "img": "ysse-speak-with-confidence",
+   "tall": false,
+   "date": "2025",
+   "title": "Speak with Confidence",
+   "cap": "round 1 winner 🎤",
+   "text": "One of the Round 1 winners of YSSE's Speak with Confidence public speaking competition.",
+   "cat": "work"
+  },
+  {
+   "img": "ad-fiesta-2024-finale",
+   "tall": false,
+   "date": "nov 2024",
+   "title": "Ad Fiesta 2024 grand finale",
+   "cap": "with faculty & team",
+   "text": "At the Ad Fiesta 2024 grand finale by BUBT's Department of Marketing, after the ad-making training and competition.",
+   "cat": "campus"
+  },
+  {
+   "img": "ysse-fgd-runner-up",
+   "tall": false,
+   "date": "2025",
+   "title": "Focus Group Discussion",
+   "cap": "1st runner-up, group 02",
+   "text": "First runner-up in YSSE's focus group discussion on \"Language Barrier and Youth Representation\".",
+   "cat": "work"
+  },
+  {
+   "img": "marketing-wall-balloons",
+   "tall": false,
+   "date": "2025",
+   "title": "Marketing department day",
+   "cap": "balloons & lavender saree",
+   "text": "Celebrating at the Marketing department wall. Lavender saree, naturally.",
+   "cat": "campus"
+  },
+  {
+   "img": "ysse-poster-campus",
+   "tall": true,
+   "date": "apr 2025",
+   "title": "Ambassador duty",
+   "cap": "spreading the word at BUBT",
+   "text": "Putting up the YSSE membership call on BUBT notice boards as a campus ambassador.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ysse-10-years-group",
+   "tall": false,
+   "date": "feb 2025",
+   "title": "YSSE family photo",
+   "cap": "10 years of YSSE",
+   "text": "The whole YSSE family at the 10th anniversary celebration.",
+   "cat": "work"
+  },
+  {
+   "img": "ysse-14th-batch",
+   "tall": false,
+   "date": "jul 2025",
+   "title": "Face of the 14th batch",
+   "cap": "YSSE campaign poster",
+   "text": "Featured as the face of YSSE's Virtual Internship Program 14th Batch recruitment campaign.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ysse-internship-face",
+   "tall": false,
+   "date": "jul 2025",
+   "title": "Afraid to speak up?",
+   "cap": "campaign model, again!",
+   "text": "Another YSSE Virtual Internship campaign post, encouraging students to take their first step into leadership.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ysse-member",
+   "tall": false,
+   "date": "jul 2025",
+   "title": "I am a YSSE member",
+   "cap": "scan to join with me",
+   "text": "Part of YSSE's 14th batch ambassador campaign.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "ysse-it-team",
+   "tall": false,
+   "date": "2025",
+   "title": "YSSE IT team",
+   "cap": "team intro",
+   "text": "Introduced as part of the YSSE IT team lineup.",
+   "cat": "work"
+  },
+  {
+   "img": "internship-report",
+   "tall": true,
+   "date": "2026",
+   "title": "Internship report, submitted!",
+   "cap": "the last big BBA milestone",
+   "text": "Standing under the Department of Marketing sign with my bound internship report. Four years of BUBT in one black folder.",
+   "cat": "campus"
+  },
+  {
+   "img": "tedxuttara-ca",
+   "tall": false,
+   "date": "dec 2025",
+   "title": "TEDxUttara Campus Ambassador",
+   "cap": "power of possibility ✨",
+   "text": "Represented BUBT as Campus Ambassador for TEDxUttara 2025, held on 13 December at BGMEA University of Fashion & Technology.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "beach-hibiscus",
+   "tall": false,
+   "date": "oct 2025",
+   "title": "Sea breeze, hibiscus and me",
+   "cap": "golden hour at the beach",
+   "text": "A hibiscus in my hair, the sea behind me and the kind of sunset you never want to end.",
+   "cat": "me"
+  },
+  {
+   "img": "report-day-friends",
+   "tall": true,
+   "date": "2026",
+   "title": "Report day with my people",
+   "cap": "we made it, together",
+   "text": "Internship reports in hand with friends who carried me through every deadline, right in front of the BUBT logo.",
+   "cat": "campus"
+  },
+  {
+   "img": "lead-townhall",
+   "tall": true,
+   "date": "30 aug 2025",
+   "title": "LEAD Academy Town Hall 2025",
+   "cap": "AI-based upskilling!",
+   "text": "Represented BUBT Social Welfare Club at Krishibari Estates, Savar. Inspiring mentors, meaningful talks and a brilliant session on the design process.",
+   "cat": "clubs",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "marketing-carnival-volunteer",
+   "tall": true,
+   "date": "nov 2025",
+   "title": "Marketing Carnival 2025",
+   "cap": "volunteer, dept. of marketing",
+   "text": "Volunteered for BUBT Marketing Carnival 2025: industry visit, AdMaker workshop, the AdVibe seminar and AdFiesta 2.0.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "marketing-carnival-booth",
+   "tall": false,
+   "date": "nov 2025",
+   "title": "At the carnival booth",
+   "cap": "registrations & good vibes",
+   "text": "Running the Marketing Carnival registration desk with the team. Lots of forms, lots of smiles.",
+   "cat": "campus",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "leo-sister-coordinator",
+   "tall": false,
+   "date": "2025-26",
+   "title": "Sister Leo Coordinator",
+   "cap": "Leo Club of Dhaka Platinum Unique",
+   "text": "Appointed Sister Leo Coordinator for 2025-26 at Leo Club of Dhaka Platinum Unique, District 315B3. Love, respect, dignity.",
+   "cat": "clubs",
+   "story": "leo-club-free-health-camp"
+  },
+  {
+   "img": "club-assembly-certificate",
+   "tall": false,
+   "date": "sep 2025",
+   "title": "Rotaract Club Assembly",
+   "cap": "certificate time 💜",
+   "text": "Receiving my certificate at the Rotaract Club of Dhaka Dynamic Club Assembly for Rotary Year 2025-26.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "tedxuttara-expo",
+   "tall": false,
+   "date": "dec 2025",
+   "title": "TEDxUttara day",
+   "cap": "with the team at the expo",
+   "text": "On the TEDxUttara event floor with fellow ambassadors and organisers. Big ideas, bigger crowd.",
+   "cat": "work",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "iscea-70",
+   "tall": true,
+   "date": "2025",
+   "title": "ISCEA Prize 2025",
+   "cap": "70% scholarship, team BUBT",
+   "text": "Our BUBT team (BUBT-0101-25) won a 70% scholarship towards the Global CSCA certification at the ISCEA Global Supply Chain Case Competition 2025.",
+   "cat": "work"
+  },
+  {
+   "img": "rooftop-sunset-friends",
+   "tall": false,
+   "date": "2025",
+   "title": "Rooftop sunset",
+   "cap": "lilac and golden hour",
+   "text": "Sunset with my girls. Lilac outfit, of course.",
+   "cat": "me"
+  },
+  {
+   "img": "lead-academy-team",
+   "tall": false,
+   "date": "aug 2025",
+   "title": "LEAD Academy crew",
+   "cap": "BUBT SWC representatives",
+   "text": "With fellow BUBT Social Welfare Club representatives at the LEAD Academy Town Hall Meeting 2025.",
+   "cat": "clubs",
+   "story": "volunteering-made-me-job-ready"
+  },
+  {
+   "img": "tedxuttara-swc",
+   "tall": false,
+   "date": "2025",
+   "title": "A proud announcement",
+   "cap": "Associate Executive, Media & PR",
+   "text": "BUBT Social Welfare Club celebrating my TEDxUttara Campus Ambassador selection, where I serve as Associate Executive (Media & PR).",
+   "cat": "clubs",
+   "story": "campus-ambassador-playbook"
+  },
+  {
+   "img": "beach-red-dress",
+   "tall": false,
+   "date": "oct 2025",
+   "title": "Red by the waves",
+   "cap": "drama-heroine moment",
+   "text": "A red dress, the sea and a little main-character energy. Every k-drama fan needs one beach shot.",
+   "cat": "me"
+  },
+  {
+   "img": "club-assembly-gift",
+   "tall": false,
+   "date": "sep 2025",
+   "title": "Club Assembly, part two",
+   "cap": "thank you, Rotaract",
+   "text": "A little token of appreciation from Rotaract Club of Dhaka Dynamic at the 2025-26 Club Assembly.",
+   "cat": "clubs",
+   "story": "rotaract-leadership-lessons"
+  },
+  {
+   "img": "blue-saree",
+   "tall": false,
+   "date": "2025",
+   "title": "Sky blue saree day",
+   "cap": "soft and calm",
+   "text": "A quiet moment in a sky-blue saree. Soft is a strength too.",
+   "cat": "me"
+  },
+  {
+   "img": "heritage-palace",
+   "tall": false,
+   "date": "2025",
+   "title": "A palace visit",
+   "cap": "old rooms, new stories",
+   "text": "Exploring a heritage palace. Carved beds, old doors and a lot of history in one room.",
+   "cat": "me"
+  },
+  {
+   "img": "photobooth-bouquet",
+   "tall": false,
+   "date": "2025",
+   "title": "Photobooth fun",
+   "cap": "veil, flowers, say cheese!",
+   "text": "Flowers, a tiny veil and a pink photobooth. Whimsical is my default setting.",
+   "cat": "me"
+  },
+  {
+   "img": "evening-event",
+   "tall": true,
+   "date": "2025",
+   "title": "Evening elegance",
+   "cap": "evening elegance",
+   "text": "Dressed up for a family celebration. Pearls and soft beige, always a good idea.",
+   "cat": "me"
+  }
+ ]
+}

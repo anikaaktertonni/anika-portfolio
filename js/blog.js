@@ -2,8 +2,10 @@
    Anika's notebook · blog post extras
    - reading progress bar
    - auto table of contents from the article's h2[id]
-   - share bar, author box
-   - related posts + previous / next (from /blog/posts.json)
+   - copy-link button and hero image fallback
+   Share bar, author box, follow box, related posts and previous / next
+   are static HTML written by scripts/build_blog.py; the code below only
+   builds them itself for a post that has not been built yet.
    Everything is optional: if something is missing, it just skips.
    ========================================================== */
 (function () {
@@ -45,8 +47,20 @@
     var h1 = document.querySelector('.post-head h1');
     var title = h1 ? h1.textContent.trim() : document.title;
 
+    heroFallback();
     progressBar(article);
     toc(article);
+
+    // Normal case: share bar, author box, follow box, prev/next and related posts
+    // are already in the HTML (scripts/build_blog.py). Only wire up the copy button.
+    var staticAfter = document.querySelector('.post-after');
+    if (staticAfter) {
+      var copy = staticAfter.querySelector('.share-btn.copy');
+      if (copy) { copy.hidden = false; wireCopy(copy, copy.getAttribute('data-url') || url); }
+      return;
+    }
+
+    // Fallback for a post that has not been through the build script yet.
     var after = el('div', 'post-after');
     var anchor = article.closest('.post-body') || article;
     anchor.parentNode.insertBefore(after, anchor.nextSibling);
@@ -66,6 +80,17 @@
       prevNext(nav, posts, slug);
       relatedPosts(related, posts, slug, tags);
     });
+  }
+
+  // hero photo is hotlinked from Unsplash: if it fails, the local art shows and the credit chip hides
+  function heroFallback() {
+    var fig = document.querySelector('.post-hero');
+    var img = fig && fig.querySelector('img');
+    if (!img) return;
+    function mark() { fig.classList.add('is-fallback'); }
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src').indexOf('unsplash') > -1) mark();
+    img.addEventListener('error', mark);
+    if (/\/images\/blog\//.test(img.getAttribute('src') || '')) mark();
   }
 
   // ---------- (a) reading progress ----------
@@ -157,7 +182,11 @@
       }).join('') +
       '<button type="button" class="share-btn copy" aria-label="Copy link to this post">' + ICONS.link + '<span class="txt">copy link</span></button></div>';
 
-    var btn = box.querySelector('.copy');
+    wireCopy(box.querySelector('.copy'), url);
+    return box;
+  }
+
+  function wireCopy(btn, url) {
     var label = btn.querySelector('.txt');
     btn.addEventListener('click', function () {
       function ok() {
@@ -177,10 +206,9 @@
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, fallback);
       else fallback();
     });
-    return box;
   }
 
-  // ---------- (d) author box ----------
+  // ---------- (d) author box (fallback only) ----------
   function authorBox() {
     var box = el('aside', 'author-box');
     box.setAttribute('aria-label', 'About the author');

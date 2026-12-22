@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+<!-- STARTER TEMPLATE for a new post. Copy to blog/<slug>.html (file name = slug), fill every {{PLACEHOLDER}},
+     then run: python3 scripts/build_blog.py  (it sets robots, the share image, author box, follow box,
+     related posts and previous/next for you). Delete these comments in the copy. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -11,7 +14,8 @@
   <meta name="theme-color" content="#f6f1fb">
   <link rel="canonical" href="https://anikatonni.vercel.app/blog/{{SLUG}}">
   <meta name="author" content="Anika Akter Toni">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <!-- the template itself is never indexed; scripts/build_blog.py switches real posts to "index, follow" -->
+  <meta name="robots" content="noindex, nofollow">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Anika Akter Toni">
   <meta property="og:title" content="{{SEO_TITLE}}">
