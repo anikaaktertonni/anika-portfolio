@@ -1,0 +1,18 @@
+# Files that exist for editing only. Vercel does not upload them, so they are
+# never served (and never indexed by search engines).
+README.md
+*.md
+scripts/
+blog/_template.html
+tests/
+node_modules/
+package.json
+package-lock.json
+*.py
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+.vscode/
+.idea/

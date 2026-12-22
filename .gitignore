@@ -1,0 +1,13 @@
+# local and secret files
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

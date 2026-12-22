@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://anikatonni.vercel.app/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
-  <url><loc>https://anikatonni.vercel.app/about</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/experience</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/certificates</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/gallery</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/contact</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/projects</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://anikatonni.vercel.app/projects/borahae-catch</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://anikatonni.vercel.app/projects/memory-match</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://anikatonni.vercel.app/</loc><lastmod>2026-12-23</lastmod><priority>1.0</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-home.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/about</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-about.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/experience</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-experience.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/certificates</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-certificates.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/gallery</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-gallery.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/contact</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-contact.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/projects</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-projects.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/projects/borahae-catch</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-borahae-catch.jpg</image:loc></image:image></url>
+  <url><loc>https://anikatonni.vercel.app/projects/memory-match</loc><lastmod>2026-12-23</lastmod><priority>0.6</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-memory-match.jpg</image:loc></image:image></url>
   <!-- BLOG-URLS:START -->
   <url><loc>https://anikatonni.vercel.app/blog</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/page-blog.jpg</image:loc></image:image></url>
   <url><loc>https://anikatonni.vercel.app/blog/volunteering-made-me-job-ready</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority><image:image><image:loc>https://anikatonni.vercel.app/images/og/volunteering-made-me-job-ready.jpg</image:loc></image:image><image:image><image:loc>https://images.unsplash.com/photo-1783028104792-8506735c0383?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75</image:loc></image:image></url>

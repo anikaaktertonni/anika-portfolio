@@ -1,0 +1,144 @@
+/* ==========================================================
+   Anika's corner · motion layer (loaded after style.css)
+   page-turn view transitions, desk-lamp theme reveal,
+   scroll storytelling, easter eggs. All motion is off for
+   prefers-reduced-motion.
+   ========================================================== */
+
+/* ---------- cross-document page turn ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: site-nav; }
+  .hero h1, .page-head .h1, .post-head h1, .lost h1 { view-transition-name: page-title; }
+  ::view-transition-group(site-nav) { animation: none; }
+  ::view-transition-old(site-nav), ::view-transition-new(site-nav) { animation: none; }
+  ::view-transition-old(root) { animation: vt-page-out .42s cubic-bezier(.45, 0, .2, 1) both; transform-origin: 0 50%; }
+  ::view-transition-new(root) { animation: vt-page-in .42s cubic-bezier(.2, .8, .2, 1) .06s both; transform-origin: 100% 50%; }
+  ::view-transition-group(page-title) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  ::view-transition-old(page-title), ::view-transition-new(page-title) { height: 100%; object-fit: contain; object-position: left top; }
+  ::view-transition-old(page-title) { animation: vt-title-out .18s ease-in both; }
+  ::view-transition-new(page-title) { animation: vt-title-in .3s .16s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes vt-page-out { to { opacity: 0; transform: perspective(1800px) rotateY(10deg) translateX(-3%); } }
+@keyframes vt-title-out { to { opacity: 0; filter: blur(3px); } }
+@keyframes vt-title-in { from { opacity: 0; filter: blur(3px); transform: translateY(8px); } }
+@keyframes vt-page-in { from { opacity: 0; transform: perspective(1800px) rotateY(-6deg) translateX(3%); } }
+
+/* ---------- desk-lamp theme reveal (JS runs the clip-path circle) ---------- */
+html.theme-vt .nav, html.theme-vt .hero h1, html.theme-vt .page-head .h1, html.theme-vt .post-head h1, html.theme-vt .lost h1 { view-transition-name: none; }
+html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { animation: none; mix-blend-mode: normal; transform: none; }
+html.theme-vt::view-transition-old(root) { z-index: 1; }
+html.theme-vt::view-transition-new(root) { z-index: 2; }
+
+/* ---------- experience timeline: ink fills as you scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .timeline { view-timeline: --tl block; isolation: isolate; }
+    html.js .timeline::after {
+      content: ''; position: absolute; left: 13px; top: 10px; bottom: 10px; width: 4px; border-radius: 4px; z-index: -1;
+      background: linear-gradient(var(--violet), var(--rose)); transform-origin: 50% 0; transform: scaleY(0);
+      animation: ink-fill linear both; animation-timeline: --tl; animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+    html.js .timeline .job::before {
+      animation: ink-dot linear both; animation-timeline: view(); animation-range: cover calc(50vh - 30px) cover 50vh;
+    }
+    html.js .timeline .job.now::before { animation: none; }
+  }
+}
+@media (max-width: 640px) { html.js .timeline::after { left: 5px; } }
+@keyframes ink-fill { to { transform: scaleY(1); } }
+@keyframes ink-dot {
+  from { background: var(--paper-soft); transform: scale(.8); }
+  to { background: var(--violet); transform: scale(1); box-shadow: 0 0 0 5px var(--paper), 0 0 0 9px color-mix(in srgb, var(--violet) 28%, transparent); }
+}
+
+/* ---------- scribbles draw themselves on scroll ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.js main section:not(.hero) .scribble { view-timeline: --scrib block; }
+    html.js main section:not(.hero) .scribble path { animation: scribble-draw linear both; animation-timeline: --scrib; animation-range: entry 0% cover 42%; }
+  }
+}
+@keyframes scribble-draw { from { stroke-dashoffset: var(--len, 420); } to { stroke-dashoffset: 0; } }
+
+/* ---------- receipt prints line by line (home) ---------- */
+.receipt.will-print { translate: 0 -22px; }
+.receipt.will-print .pl { opacity: 0; }
+.receipt.printing { translate: 0 0; transition: translate 1.3s steps(9, end), transform .35s cubic-bezier(.2,.8,.2,1); }
+.receipt.printing .pl { animation: print-line .22s steps(3, end) calc(var(--i, 0) * 85ms + .15s) both; }
+@keyframes print-line { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+
+/* ---------- tickets: 3D tilt + ADMITTED stamp ---------- */
+@media (hover: hover) and (pointer: fine) {
+  .ticket.tilting { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-10px) scale(1.04); transition: transform .12s linear, filter .35s; }
+}
+.admit-stamp {
+  position: absolute; right: 14px; top: 44%; z-index: 3; padding: 4px 10px 3px; border: 3px double #a8357a; border-radius: 6px;
+  font-family: var(--mono); font-weight: 600; font-size: 14px; letter-spacing: .14em; color: #a8357a; background: rgba(255, 253, 253, .55);
+  rotate: -14deg; pointer-events: none; mix-blend-mode: multiply;
+  animation: stamp-in .32s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+@keyframes stamp-in { from { opacity: 0; transform: scale(2.4); } 60% { opacity: 1; transform: scale(.92); } to { transform: none; } }
+
+/* ---------- polaroid tape lifts a little on hover ---------- */
+.polaroid .tape { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .35s; transform-origin: 10% 50%; }
+@media (hover: hover) {
+  .polaroid:hover .tape { transform: translateY(-5px) rotate(-7deg) scaleX(1.04); opacity: .95; }
+}
+
+/* ---------- peek-bear: tuck, wait, nap, spin, scarf ---------- */
+.peek-bear { transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .35s; }
+.peek-bear.tucked { transform: translateY(78%); }
+.peek-bear.post-hide { transform: translateY(115%); opacity: 0; pointer-events: none; visibility: hidden; transition: transform .35s, opacity .35s, visibility 0s .35s; }
+.peek-bear.napping { transform: translateY(22%) rotate(-10deg); }
+.peek-bear.napping::before {
+  content: 'z z z'; position: absolute; left: 70%; top: -18px; font-family: var(--display); font-style: italic; font-size: 16px;
+  color: var(--violet); white-space: nowrap; animation: nap-z 2s ease-in-out infinite;
+}
+@keyframes nap-z { 0%, 100% { opacity: .4; translate: 0 4px; } 50% { opacity: 1; translate: 6px -4px; } }
+.fx-spin { animation: fx-spin 1.2s cubic-bezier(.3, 1.2, .4, 1) !important; }
+@keyframes fx-spin { to { rotate: 720deg; } }
+
+html.december .peek-bear::after {
+  content: ''; position: absolute; left: 20%; right: 20%; top: 78%; height: 11%; border-radius: 6px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, #8b5cf6 0 6px, #fffaf3 6px 10px, #f2a7c3 10px 16px, #fffaf3 16px 20px);
+  box-shadow: 0 0 0 1.5px var(--ink) inset;
+}
+html[data-theme='dark'].december .peek-bear::after { box-shadow: 0 0 0 1.5px #2a1f3d inset; }
+
+/* ---------- shared overlay layer ---------- */
+.fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 85; overflow: hidden; }
+
+/* December snowfall of tiny hearts + sparkles (under the nav and the bear) */
+.fx-snow { z-index: 45; }
+.fx-snow span { position: absolute; top: -24px; opacity: .7; animation: fx-fall linear 2 both; will-change: transform; }
+@keyframes fx-fall { from { transform: translate3d(0, 0, 0) rotate(0); } 50% { transform: translate3d(var(--sway, 20px), 55vh, 0) rotate(160deg); } to { transform: translate3d(0, 110vh, 0) rotate(320deg); } }
+
+/* "borahae" purple ocean */
+.fx-ocean { pointer-events: auto; z-index: 250; background: linear-gradient(180deg, rgba(122, 88, 194, .0) 0%, rgba(122, 88, 194, .55) 45%, rgba(74, 47, 138, .92) 100%); opacity: 0; transition: opacity .6s ease; display: grid; place-items: center; cursor: pointer; }
+.fx-ocean.show { opacity: 1; }
+.fx-ocean .wave { position: absolute; left: 50%; width: 240vmax; height: 240vmax; margin-left: -120vmax; border-radius: 43%; }
+.fx-ocean .w1 { top: 52vh; background: rgba(185, 156, 242, .55); animation: fx-wave 12s linear infinite; }
+.fx-ocean .w2 { top: 60vh; background: rgba(139, 92, 246, .5); animation: fx-wave 16s linear infinite reverse; }
+.fx-ocean .w3 { top: 68vh; background: rgba(91, 63, 160, .7); animation: fx-wave 20s linear infinite; }
+@keyframes fx-wave { to { transform: rotate(360deg); } }
+.fx-ocean .ocean-text { position: relative; z-index: 2; text-align: center; font-family: var(--hand); font-size: clamp(56px, 12vw, 140px); line-height: .9; color: #fffaf3; text-shadow: 0 6px 30px rgba(44, 35, 64, .45); animation: fx-bob 3s ease-in-out infinite; }
+.fx-ocean .ocean-text small { display: block; margin-top: 10px; font-size: .32em; letter-spacing: .04em; }
+@keyframes fx-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+
+/* Konami: Mochi confetti */
+.fx-confetti { z-index: 240; }
+.fx-confetti span { position: absolute; top: -50px; display: block; animation: fx-confetti ease-in both; }
+.fx-confetti svg { width: 100%; height: auto; display: block; }
+@keyframes fx-confetti { from { transform: translate(0, 0) rotate(0); opacity: 1; } 85% { opacity: 1; } to { transform: translate(var(--dx), 110vh) rotate(var(--rot)); opacity: 0; } }
+
+/* ---------- reduced motion: quiet everything here ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-snow, .fx-confetti { display: none; }
+  .fx-ocean .wave { animation: none; }
+  .receipt.will-print { translate: none; }
+  .receipt.will-print .pl { opacity: 1; }
+  .peek-bear { transition: none; }
+  .ticket.tilting { transform: none; }
+}
+@media print { .fx-layer, .admit-stamp { display: none !important; } }

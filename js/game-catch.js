@@ -8,6 +8,8 @@
   const cv = document.getElementById('cv');
   const ctx = cv.getContext('2d');
   const $ = (id) => document.getElementById(id);
+  const RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const say = (msg) => { const el = $('announce'); if (!el) return; el.textContent = ''; setTimeout(() => { el.textContent = msg; }, 30); };
 
   // ---------- sizing ----------
   let W = 800, H = 560, DPR = 1, S = 1; // S = scale for sprite sizes
@@ -45,7 +47,10 @@
     level: () => [523, 659, 784, 1047, 1319].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'triangle', 0.09), i * 90)),
     over: () => [784, 659, 523, 392].forEach((f, i) => setTimeout(() => tone(f, 0.22, 'triangle', 0.09), i * 140)),
   };
-  function setMute(m) { muted = m; try { localStorage.setItem('catch-mute', m ? '1' : '0'); } catch (e) {} $('mute').textContent = m ? '🔇' : '🔊'; }
+  function setMute(m) {
+    muted = m; try { localStorage.setItem('catch-mute', m ? '1' : '0'); } catch (e) {}
+    const b = $('mute'); b.textContent = m ? '🔇' : '🔊'; b.setAttribute('aria-pressed', m ? 'true' : 'false'); b.setAttribute('aria-label', 'mute game sounds');
+  }
 
   // ---------- scenery ----------
   let stars = [], hills = [], crowd = [];
@@ -256,14 +261,16 @@
   }
 
   function burst(x, y, col, n = 12, spd = 220) {
+    if (RM.matches) { n = Math.ceil(n / 3); spd *= 0.5; }
     for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = spd * (0.4 + Math.random() * 0.8); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, life: 0.7 + Math.random() * 0.4, col, r: 2 + Math.random() * 3.5, heart: Math.random() < 0.3 }); }
   }
   function floatText(x, y, txt, col = '#fff', size = 22) { floats.push({ x, y, txt, col, size, life: 1 }); }
 
-  function shake() { stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
+  function shake() { if (RM.matches) return; stage.classList.remove('shake'); void stage.offsetWidth; stage.classList.add('shake'); }
 
   function banner(big, small) {
     const b = $('banner'); b.innerHTML = `<b>${big}</b><span>${small}</span>`; b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+    clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('go'), 1750);
   }
 
   function mult() { return Math.min(4, 1 + Math.floor(combo / 5) * 0.5) * (power.double > 0 ? 2 : 1); }
@@ -273,6 +280,7 @@
     if (T.bad) {
       if (player.shield > 0) { burst(o.x, o.y, '#f7c9dc', 16); floatText(o.x, o.y - 10, 'blocked!', '#f7c9dc'); tone(880, 0.1, 'square', 0.05); return; }
       lives--; combo = 0; player.hurt = 1; player.happy = 0; shake(); sfx.hurt(); burst(o.x, o.y, '#8e86a8', 18, 260);
+      if (lives > 0) say((o.type === 'bolt' ? 'Zapped by lightning. ' : 'Hit by a storm cloud. ') + lives + (lives === 1 ? ' life' : ' lives') + ' left.');
       floatText(o.x, o.y - 10, o.type === 'bolt' ? 'zap! -1 💔' : 'stormy! -1 💔', '#ffb3c7', 24);
       if (lives <= 0) return end();
       updateHud(); return;
@@ -280,11 +288,11 @@
     combo++; bestCombo = Math.max(bestCombo, combo); caught++; levelCaught++;
     const gain = Math.round(T.pts * mult() * (1 + (level - 1) * 0.1));
     score += gain; player.happy = 0.35;
-    if (T.life) { lives = Math.min(5, lives + 1); floatText(o.x, o.y - 18, '+1 life 💗', '#ffb3c7', 24); sfx.big(); }
+    if (T.life) { lives = Math.min(5, lives + 1); floatText(o.x, o.y - 18, '+1 life 💗', '#ffb3c7', 24); sfx.big(); say('Extra life. ' + lives + ' lives.'); }
     else if (T.power) {
       const keysP = Object.keys(POWERS); const k = keysP[Math.floor(Math.random() * keysP.length)];
       power[k] = POWERS[k].dur; if (k === 'big') player.big = POWERS[k].dur; if (k === 'shield') player.shield = POWERS[k].dur;
-      floatText(o.x, o.y - 20, POWERS[k].icon + ' ' + POWERS[k].label + '!', '#ffe9a3', 24); sfx.power();
+      floatText(o.x, o.y - 20, POWERS[k].icon + ' ' + POWERS[k].label + '!', '#ffe9a3', 24); sfx.power(); say('Power up: ' + POWERS[k].label + '.');
     } else if (o.type === 'mochi') sfx.big(); else sfx.catch(Math.min(combo, 8));
     floatText(o.x, o.y, '+' + gain, o.type === 'mochi' ? '#ffd1e3' : '#fff');
     burst(o.x, o.y, o.type === 'mochi' ? '#f7a8c8' : o.type === 'star' ? '#ffd966' : '#d8b4fe', o.type === 'mochi' ? 18 : 10);
@@ -296,6 +304,7 @@
   function levelUp() {
     level++; levelCaught = 0; score += level * 50;
     banner('level ' + level, LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)] + ' · +' + level * 50);
+    say('Level ' + level + ', ' + LEVEL_NAMES[Math.min(level - 1, LEVEL_NAMES.length - 1)] + '. Score ' + score.toLocaleString() + '.');
     sfx.level(); for (let i = 0; i < 4; i++) burst(Math.random() * W, H * 0.4 + Math.random() * 80, ['#f7c9dc', '#d8b4fe', '#ffd966'][i % 3], 14, 300);
     const hint = { 4: 'the wind picks up 🌬️', 5: 'watch for lightning ⚡', 6: 'hearts start to zig zag', 8: 'double drops!' }[level];
     if (hint) setTimeout(() => floatText(W / 2, H * 0.55, hint, '#ffe9a3', 22), 900);
@@ -305,16 +314,18 @@
     $('h-score').textContent = score.toLocaleString();
     $('h-level').textContent = level;
     $('h-lives').textContent = '💜'.repeat(Math.max(0, lives)) + '🤍'.repeat(Math.max(0, 3 - lives));
+    $('h-lives').setAttribute('aria-label', lives + (lives === 1 ? ' life' : ' lives'));
     $('h-combo').textContent = 'x' + mult().toFixed(mult() % 1 ? 1 : 0);
     $('h-combo-wrap').style.opacity = combo >= 5 || power.double > 0 ? 1 : 0.55;
     $('h-prog').style.width = (levelCaught / PER_LEVEL * 100) + '%';
   }
 
   // ---------- loop ----------
-  function step(now) {
-    if (!running) return;
+  let gen = 0;
+  function step(now, g) {
+    if (!running || g !== gen) return;
     let dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-    if (paused) { requestAnimationFrame(step); return; }
+    if (paused) { requestAnimationFrame((n) => step(n, g)); return; }
     const t = now / 1000;
     const slow = power.slow > 0 ? 0.55 : 1;
     elapsed += dt;
@@ -352,7 +363,7 @@
         items.splice(i, 1);
         if (T.good && !T.power && !T.life) {
           misses++; combo = 0; sfx.miss(); floatText(o.x, H - 30, 'missed', 'rgba(255,255,255,.6)', 16);
-          if (misses % 6 === 0) { lives--; player.hurt = 0.8; shake(); sfx.hurt(); floatText(W / 2, H * 0.4, 'too many misses! -1 💔', '#ffb3c7', 26); if (lives <= 0) return end(); }
+          if (misses % 6 === 0) { lives--; player.hurt = 0.8; shake(); sfx.hurt(); floatText(W / 2, H * 0.4, 'too many misses! -1 💔', '#ffb3c7', 26); if (lives <= 0) return end(); say('Too many missed hearts. ' + lives + (lives === 1 ? ' life' : ' lives') + ' left.'); }
           updateHud();
         }
       }
@@ -363,7 +374,7 @@
     for (let i = floats.length - 1; i >= 0; i--) { const f = floats[i]; f.life -= dt * 0.9; f.y -= 46 * dt; if (f.life <= 0) floats.splice(i, 1); }
 
     draw(t);
-    requestAnimationFrame(step);
+    requestAnimationFrame((n) => step(n, g));
   }
 
   function draw(t) {
@@ -392,12 +403,24 @@
   }
 
   // ---------- screens ----------
-  function show(id) { document.querySelectorAll('.ov').forEach((o) => o.classList.toggle('show', o.id === id)); }
+  function show(id) {
+    document.querySelectorAll('.ov').forEach((o) => {
+      const on = o.id === id; o.classList.toggle('show', on);
+      o.inert = !on; if (on) o.removeAttribute('aria-hidden'); else o.setAttribute('aria-hidden', 'true');
+    });
+  }
+  const focusEl = (el) => { if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } };
 
   function start() {
+    if (running) return; // Enter + click on the same button must not start two loops
     ac(); reset(); show(null); running = true; paused = false; last = performance.now();
+    $('pause').textContent = '⏸'; $('pause').setAttribute('aria-label', 'pause');
+    LB.startRun('catch');
     banner('level 1', LEVEL_NAMES[0]);
-    requestAnimationFrame(step);
+    focusEl(stage);
+    say('Game started. Level 1. Move with the arrow keys or A and D. P pauses.');
+    const g = ++gen;
+    requestAnimationFrame((n) => step(n, g));
   }
 
   function end() {
@@ -410,32 +433,43 @@
     $('o-name').value = LB.lastName(); $('o-saved').textContent = '';
     $('o-form').style.display = score > 0 ? '' : 'none';
     show('ov-over'); loadLb($('o-lb'));
+    focusEl(score > 0 ? $('o-name') : $('btn-again'));
+    say('Game over. You scored ' + score.toLocaleString() + ', ' + rankFor(score).replace(/[^\p{L}\p{N} ]/gu, '').trim() + '.' + (newBest && score > 0 ? ' New personal best.' : '') + (score > 0 ? ' Type a name to save your score.' : ''));
     if (newBest && score > 0) confetti();
   }
 
-  async function loadLb(el, hi) {
-    el.innerHTML = '<li class="ghost"></li><li class="ghost"></li><li class="ghost"></li>';
-    const res = await LB.top('catch'); LB.render(el, res, hi);
-    document.querySelectorAll('[data-lb-note="catch"]').forEach((n) => n.textContent = res.online ? 'live, worldwide' : 'saved on this device');
+  function setNote(isOnline) { document.querySelectorAll('[data-lb-note="catch"]').forEach((n) => n.textContent = isOnline ? 'live, worldwide' : 'saved on this device'); }
+  async function loadLb(el, hi, res) {
+    if (!res) { el.innerHTML = '<li class="ghost"></li><li class="ghost"></li><li class="ghost"></li>'; el.setAttribute('aria-busy', 'true'); res = await LB.top('catch'); }
+    LB.render(el, res, hi); el.removeAttribute('aria-busy');
+    setNote(res.online);
   }
 
   function confetti() {
+    if (RM.matches) return;
     const box = $('confetti'); box.innerHTML = '';
     for (let i = 0; i < 70; i++) { const c = document.createElement('i'); c.style.left = Math.random() * 100 + '%'; c.style.background = ['#f7c9dc', '#d8b4fe', '#ffd966', '#fff', '#a78bfa'][i % 5]; c.style.animationDuration = 1.6 + Math.random() * 1.8 + 's'; c.style.animationDelay = Math.random() * 0.6 + 's'; box.appendChild(c); }
     setTimeout(() => box.innerHTML = '', 4200);
   }
 
   function setPause(p) {
-    if (!running) return; paused = p; show(p ? 'ov-pause' : null); $('pause').textContent = p ? '▶' : '⏸';
+    if (!running || paused === p) return; paused = p; show(p ? 'ov-pause' : null);
+    $('pause').textContent = p ? '▶' : '⏸'; $('pause').setAttribute('aria-label', p ? 'resume' : 'pause');
+    if (p) { focusEl($('btn-resume')); say('Paused.'); } else { focusEl(stage); last = performance.now(); }
   }
 
   // ---------- input ----------
+  // typing in the name box or pressing Enter/Space on a button must never be eaten by the game
+  const typing = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
+  const control = (t) => t && t.closest && t.closest('button, a, input, textarea, select, summary, [contenteditable="true"]');
   addEventListener('keydown', (e) => {
-    if (e.target.tagName === 'INPUT') return;
-    if (['ArrowLeft', 'a', 'A'].includes(e.key)) { keys.left = true; pointerX = null; e.preventDefault(); }
-    if (['ArrowRight', 'd', 'D'].includes(e.key)) { keys.right = true; pointerX = null; e.preventDefault(); }
-    if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') setPause(!paused);
-    if ((e.key === ' ' || e.key === 'Enter') && !running) { e.preventDefault(); start(); }
+    if (typing(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (running && !paused) {
+      if (['ArrowLeft', 'a', 'A'].includes(e.key)) { keys.left = true; pointerX = null; e.preventDefault(); }
+      if (['ArrowRight', 'd', 'D'].includes(e.key)) { keys.right = true; pointerX = null; e.preventDefault(); }
+    }
+    if (e.key === 'p' || e.key === 'P' || (e.key === 'Escape' && running)) setPause(!paused);
+    if ((e.key === ' ' || e.key === 'Enter') && !running && !control(e.target) && $('ov-start').classList.contains('show')) { e.preventDefault(); start(); }
   });
   addEventListener('keyup', (e) => { if (['ArrowLeft', 'a', 'A'].includes(e.key)) keys.left = false; if (['ArrowRight', 'd', 'D'].includes(e.key)) keys.right = false; });
   const px = (e) => e.clientX - stage.getBoundingClientRect().left;
@@ -449,17 +483,29 @@
   $('btn-resume').addEventListener('click', () => setPause(false));
   $('pause').addEventListener('click', () => setPause(!paused));
   $('mute').addEventListener('click', () => setMute(!muted));
+  let saving = false;
   $('o-form').addEventListener('submit', async (e) => {
-    e.preventDefault(); const name = $('o-name').value.trim(); if (!name) { $('o-name').focus(); return; }
+    e.preventDefault(); e.stopPropagation();
+    if (saving || running) return;
+    const name = $('o-name').value.trim(); if (!name) { $('o-saved').textContent = 'type a name first'; focusEl($('o-name')); return; }
+    saving = true; $('o-form').querySelector('button').disabled = true;
     LB.saveName(name); $('o-saved').textContent = 'saving...';
-    const r = await LB.submit('catch', name, score);
-    $('o-saved').textContent = r.rank ? `you're #${r.rank} on the board 💜` : 'saved 💜';
+    let r;
+    try { r = await LB.submit('catch', name, score); } catch (err) { r = { online: false, rank: null, message: 'could not save, sorry' }; }
+    saving = false; $('o-form').querySelector('button').disabled = false;
+    if (r.error === 'name') { $('o-saved').textContent = r.message; say(r.message); focusEl($('o-name')); $('o-name').select(); return; }
+    const msg = r.rank ? `you're #${r.rank} on the board 💜` : (r.message || 'saved 💜');
+    $('o-saved').textContent = msg; say(msg.replace(/💜/g, '').trim());
     $('o-form').style.display = 'none';
-    loadLb($('o-lb'), name); loadLb($('side-lb'), name);
+    const hi = r.rank || r.name || name;
+    if (r.online && r.list) { loadLb($('o-lb'), hi, { online: true, list: r.list }); loadLb($('side-lb'), hi, { online: true, list: r.list }); }
+    else { loadLb($('o-lb'), hi); loadLb($('side-lb'), hi); }
+    focusEl($('btn-again'));
   });
 
   // ---------- boot ----------
   setMute(muted);
+  show('ov-start');
   resize(); reset();
   addEventListener('resize', () => { resize(); if (!running) draw(performance.now() / 1000); });
   $('start-best').textContent = LB.best('catch') ? 'your best: ' + LB.best('catch').toLocaleString() : 'no score yet, go!';
