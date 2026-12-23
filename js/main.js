@@ -144,6 +144,7 @@ function footerHTML() {
       <a href="/blog/feed.xml">rss</a>
     </nav>
     <p class="copy">© <span data-year>${new Date().getFullYear()}</span> Anika Akter Toni · made with dramas, coffee &amp; a lot of purple 💜</p>
+      <p class="copy credit">designed &amp; developed by <a href="https://fardinraafi.com" target="_blank" rel="noopener" title="Fardin Rahman Khan Raafi, web designer and marketer">Fardin Raafi</a></p>
   </footer>
   <button class="peek-bear" id="peek-bear" type="button" aria-label="Say hi to the bear">${BEAR_PEEK}</button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>`;

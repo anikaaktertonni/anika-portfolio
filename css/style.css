@@ -742,3 +742,6 @@ html:not(.js) .burger, html:not(.js) .theme-btn, html:not(.js) .sfx-btn { displa
 .story-link { color: var(--violet); text-decoration: underline; text-underline-offset: 3px; }
 .story-link--hand { font-family: var(--hand); font-size: 21px; line-height: 1.2; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 main:focus { outline: none; }
+.site-footer .copy.credit { margin-top: 4px; opacity: .9; }
+.site-footer .copy.credit a { color: var(--violet); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.site-footer .copy.credit a:hover { color: var(--rose); }
