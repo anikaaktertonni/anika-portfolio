@@ -1600,7 +1600,7 @@
       const wall = document.getElementById('wall');
       if (!wall) return;
       const tiles = [...wall.querySelectorAll('.moment')];
-      const STEP = 25; /* 5 groups of (1 big + 4 small), so the phone grid never ends on a hole */
+      const STEP = 100000; /* show every photo at once (no "show more" button) */
       const chips = document.getElementById('chips');
       const moreWrap = document.getElementById('more-wrap');
       const moreBtn = document.getElementById('more');
