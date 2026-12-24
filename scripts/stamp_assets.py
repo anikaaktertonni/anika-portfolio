@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Add ?v=<8-char content hash> to every /css/*.css and /js/*.js reference in the site's HTML.
+"""Add ?v=<8-char content hash> to every /css/*.css and /js/**/*.js reference in the site's HTML.
+
+ES modules imported from inside a module (js/rush/*.js, js/vendor/*) are not stamped: they are
+served with "must-revalidate", so browsers check them on each visit.
 
 Idempotent: run it after any CSS/JS change (and after build_blog.py / build_gallery.py).
     python3 scripts/stamp_assets.py
@@ -8,7 +11,7 @@ import hashlib, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAT = re.compile(r'((?:href|src)=")(/(?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")')
+PAT = re.compile(r'((?:href|src)=")(/(?:css|js)/(?:[\w-]+/)*[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]*)?(")')
 _cache = {}
 
 def ver(p):

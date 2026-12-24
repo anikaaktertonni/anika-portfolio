@@ -149,6 +149,7 @@
     let buf = '';
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target) || !e.key || e.key.length !== 1) return;
+      if (document.body && document.body.hasAttribute('data-own-borahae')) return; // a page (Lavender Rush) runs its own version
       buf = (buf + e.key.toLowerCase()).slice(-7);
       if (buf === 'borahae') { buf = ''; ocean(); }
     });

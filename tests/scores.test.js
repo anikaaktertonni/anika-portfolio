@@ -250,6 +250,42 @@ test('ceilings are generous for real play and grow with time', async () => {
   assert.ok(memoryCeiling(10) < 10000, 'a 10 second memory run cannot claim 10000');
 });
 
+test('rush (Lavender Rush) runs are accepted, spoofed ones are not', async () => {
+  const token = await start('rush');
+  assert.ok(token);
+  later(95);
+  const ok = await call({ body: { game: 'rush', name: 'Bear', score: 6400, token, pid: 'browserRUSH0001' } });
+  assert.strictEqual(ok.code, 200, JSON.stringify(ok.data));
+  assert.deepStrictEqual(ok.data.top, [{ name: 'Bear', score: 6400 }]);
+  const g = await call({ method: 'GET', query: { game: 'rush' } });
+  assert.deepStrictEqual(g.data.top, [{ name: 'Bear', score: 6400 }]);
+  // too high for 6 seconds of play
+  const t2 = await start('rush');
+  later(6);
+  const bad = await call({ body: { game: 'rush', name: 'Spoof', score: 250000, token: t2, pid: 'browserRUSH0002' } });
+  assert.strictEqual(bad.code, 422);
+  // a rush token cannot be used for another game, and the other way round
+  const t3 = await start('rush');
+  later(30);
+  const cross = await call({ body: { game: 'catch', name: 'Cross', score: 100, token: t3, pid: 'browserRUSH0003' } });
+  assert.strictEqual(cross.code, 400);
+  const t4 = await start('memory');
+  later(30);
+  const cross2 = await call({ body: { game: 'rush', name: 'Cross', score: 100, token: t4, pid: 'browserRUSH0003' } });
+  assert.strictEqual(cross2.code, 400);
+});
+
+test('rush ceiling is generous for real play, grows with time and stops quick spoofs', async () => {
+  const { rushCeiling } = handler._test;
+  assert.ok(rushCeiling(60) > rushCeiling(30) && rushCeiling(30) > rushCeiling(5));
+  assert.ok(rushCeiling(10) < 30000, 'a 10 second run cannot claim 30000');
+  // strong real runs seen in play testing (autopilot with every pickup): ~3.7k at 40 s, ~16k at 60 s with bosses
+  assert.ok(rushCeiling(40) > 3700 * 3 && rushCeiling(60) > 16000 * 2);
+  // first boss at level 3 is reachable in about 100 s; its 4000 point win must fit
+  assert.ok(rushCeiling(120) > 30000);
+  for (let s = 1; s < 3600; s += 37) assert.ok(rushCeiling(s + 1) >= rushCeiling(s), 'monotonic at ' + s);
+});
+
 test('503 when Redis is not connected (the site then uses local scores)', async () => {
   const keep = process.env.KV_REST_API_URL;
   delete process.env.KV_REST_API_URL;

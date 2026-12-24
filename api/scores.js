@@ -10,7 +10,7 @@
 //   LB_ORIGINS       extra allowed origins, comma separated (e.g. https://anika.example).
 //
 // API
-//   GET    /api/scores?game=catch            top 10 for a game (CDN cached for a few seconds)
+//   GET    /api/scores?game=catch            top 10 for a game: catch, memory or rush (CDN cached briefly)
 //   POST   /api/scores {action:"start",game} returns a signed, single-use run token
 //   POST   /api/scores {game,name,score,token,pid}  submit a finished run
 //   DELETE /api/scores?game=catch&name=foo   admin: remove entries by display name
@@ -22,7 +22,7 @@
 
 const crypto = require('crypto');
 
-const GAMES = ['catch', 'memory'];
+const GAMES = ['catch', 'memory', 'rush'];
 const TOP_N = 10;            // returned to the browser
 const KEEP_N = 100;          // kept in Redis
 const MAX_RUN_MS = 3 * 60 * 60 * 1000; // a token is valid for 3 hours
@@ -65,7 +65,7 @@ async function tx(cmds) {
   });
 }
 
-// ---------- score ceilings (derived from js/game-catch.js and js/game-memory.js) ----------
+// ---------- score ceilings (derived from js/game-catch.js, js/game-memory.js and js/rush/config.js) ----------
 // Both functions return the most points a very strong player could have after `sec`
 // seconds since the run token was issued. They are deliberately generous.
 //
@@ -120,7 +120,47 @@ function memoryCeiling(sec) {
   }
   return Math.ceil(score * 1.15 + 300);
 }
-const CEILING = { catch: catchCeiling, memory: memoryCeiling };
+// Rush (Lavender Rush, js/rush/*): a 3D runner. Levels are LEVEL_LEN = 520 world units long
+// and speed is min(38, 15 + (L-1)*1.6 + bosses*1.4) units/s; a coffee boost adds x1.55 for
+// 4.2 s at most every 13 s, so the bound runs 25% faster than that all the time.
+// Points per second while running are bounded by:
+//   distance  0.5/unit, x2 power, x2 more while boosted          -> 2 * v
+//   hearts    10 x chain (max x5) x2 power, one heart per 4 units
+//             of track (play tests average one per 10 units)      -> v/4 * 100
+//   the rest  Mochi, themed extras, skill bonuses, pops, smashes  -> 160
+// Each level up adds 150*L (x2). Every 3rd level ends in a boss: 70 units of empty road,
+// a 2.4 s intro, then hp / (twice the max bolt rate of 4.2/s) seconds at the very least,
+// 1.6 s of victory, and 2000 * cycle (x2) for the win. Bosses have 40/32/42/48 hp, x1.45
+// more each cycle. Rare extras are added on top: golden Mochi (+1000 x2, one a minute),
+// golden Mochi runs (10 x 250 x2, one per two minutes) and portals (+500 x2 every 50 s).
+// The result is padded by 30% and 3000 points.
+const RUSH_HP = [40, 32, 42, 48];
+function rushCeiling(sec) {
+  let t = 0, L = 1, bosses = 0, score = 0;
+  const rate = (v) => 2 * v + (v / 4) * 100 + 160;
+  for (let guard = 0; guard < 10000 && t < sec; guard++) {
+    const v = Math.min(38, 15 + (L - 1) * 1.6 + bosses * 1.4) * 1.25;
+    const lt = 520 / v;
+    if (t + lt >= sec) { score += rate(v) * (sec - t); t = sec; break; }
+    score += rate(v) * lt; t += lt;
+    score += 150 * (L + 1) * 2;
+    if (L % 3 === 0) {
+      const cycle = Math.floor(bosses / 4) + 1;
+      const hp = RUSH_HP[bosses % 4] * (1 + (cycle - 1) * 0.45);
+      const bt = 70 / v + 2.4 + hp / 8.4 + 1.6;
+      const used = Math.min(bt, sec - t);
+      score += rate(v) * used + 84 * used;
+      t += used;
+      if (used < bt) break;
+      score += 2000 * cycle * 2;
+      bosses++;
+    }
+    L++;
+  }
+  const extras = 2000 * (1 + sec / 60) + 5000 * (1 + sec / 120) + 1000 * (1 + sec / 50);
+  return Math.ceil((score + extras) * 1.3 + 3000);
+}
+const CEILING = { catch: catchCeiling, memory: memoryCeiling, rush: rushCeiling };
 
 // ---------- run tokens ----------
 const b64u = (buf) => Buffer.from(buf).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -327,4 +367,4 @@ async function handler(req, res) {
 }
 
 module.exports = handler;
-module.exports._test = { cleanName, isBlocked, catchCeiling, memoryCeiling, makeToken, readToken };
+module.exports._test = { cleanName, isBlocked, catchCeiling, memoryCeiling, rushCeiling, makeToken, readToken };

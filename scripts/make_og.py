@@ -59,6 +59,7 @@ PAGES = {
     "projects": ("projects", "Work, in short, plus a few things just for fun", "hibiscus"),
     "borahae-catch": ("mini game", "Borahae Catch: catch the purple hearts", "palace"),
     "memory-match": ("mini game", "Purple Memory Match: flip, match, smile", "teal"),
+    "lavender-rush": ("3D runner game", "Lavender Rush: run, little bear, run", "rose"),
     "blog": ("the notebook", "Thoughts, written down: marketing, careers and campus notes", "rose"),
 }
 
@@ -290,11 +291,64 @@ def make_post(path, missing_only=False):
     return render(cat, title, pick_sticker(slug), out)
 
 
+# pages whose card uses a real screenshot of the page instead of a sticker
+GAME_SHOTS = {
+    "lavender-rush": (ROOT / "images" / "projects" / "lavender-rush.webp", "Lavender Rush",
+                      "a 3D runner: hearts, Mochi, walls to break and four bosses"),
+}
+
+
+def render_game(shot, title, sub, kicker, out_path):
+    """Full bleed game screenshot with a soft violet wash and the title on the left."""
+    bg = Image.open(shot).convert("RGB")
+    sc = max(W / bg.width, H / bg.height)
+    bg = bg.resize((int(bg.width * sc + 0.5), int(bg.height * sc + 0.5)), Image.LANCZOS)
+    left, top = (bg.width - W) // 2, (bg.height - H) // 2
+    img = bg.crop((left, top, left + W, top + H)).convert("RGBA")
+    # left to right wash so the type always reads
+    wash = Image.new("L", (W, 1))
+    for x in range(W):
+        t = max(0.0, 1 - x / (W * 0.62))
+        wash.putpixel((x, 0), int(225 * t ** 1.35))
+    wash = wash.resize((W, H))
+    layer = Image.new("RGBA", (W, H), (36, 22, 66, 255))
+    layer.putalpha(wash)
+    img = Image.alpha_composite(img, layer)
+    d = ImageDraw.Draw(img)
+    x0 = 72
+    d.text((x0, 62), "anika's corner", font=font("hand", 42), fill=(247, 201, 220))
+    kick = strip_emoji(kicker).upper()
+    kf = font("sans_bold", 19)
+    kw = sum(d.textlength(ch, font=kf) + 2.2 for ch in kick)
+    d.rounded_rectangle((x0, 128, x0 + kw + 34, 168), radius=20, fill=(255, 255, 255))
+    cx = x0 + 17
+    for ch in kick:
+        d.text((cx, 137), ch, font=kf, fill=VIOLET_DEEP)
+        cx += d.textlength(ch, font=kf) + 2.2
+    words = title.split(" ", 1)
+    tf, tf_i = font("serif", 104), font("serif_italic", 104)
+    d.text((x0, 196), words[0], font=tf, fill=(255, 255, 255))
+    if len(words) > 1:
+        d.text((x0, 304), words[1], font=tf_i, fill=(216, 180, 254))
+    y = 440
+    for ln in wrap(d, sub, font("sans", 30), 560):
+        d.text((x0, y), ln, font=font("sans", 30), fill=(241, 234, 253))
+        y += 40
+    heart(d, x0 + 10, H - 52, 12, (247, 168, 200))
+    d.text((x0 + 32, H - 68), SITE_LABEL, font=font("sans", 24), fill=(241, 234, 253))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(out_path, "JPEG", quality=86, optimize=True, progressive=True)
+    return out_path
+
+
 def make_page(name, missing_only=False):
     out = OUT / f"page-{name}.jpg"
     if missing_only and out.exists():
         return None
     kicker, title, sticker = PAGES[name]
+    if name in GAME_SHOTS and GAME_SHOTS[name][0].exists():
+        shot, t, sub = GAME_SHOTS[name]
+        return render_game(shot, t, sub, kicker, out)
     eyebrow = "from Anika's notebook" if name == "blog" else "anika's corner"
     return render(kicker, title, sticker, out, eyebrow=eyebrow)
 

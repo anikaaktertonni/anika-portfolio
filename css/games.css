@@ -53,10 +53,24 @@
 .game-card a.stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
 .game-card .btn { position: relative; z-index: 2; }
 
-.mini-lb { margin-top: 30px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+.mini-lb { margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+/* featured card (Lavender Rush): full width, cover on the left */
+.game-card.wide { grid-column: 1 / -1; flex-direction: row; }
+.game-card.wide:hover { transform: translateY(-6px) rotate(-.3deg); }
+.game-card.wide .gc-cover { flex: 1.25 1 0; aspect-ratio: 16 / 10; min-width: 0; }
+.game-card.wide .gc-body { flex: 1 1 0; justify-content: center; padding: 30px 32px; }
+.game-card.wide h3 { font-size: 36px; }
+.game-card .gc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.8,.3,1); }
+.game-card:hover .gc-cover img { transform: scale(1.04); }
+.game-card.wide .gc-play { left: auto; top: auto; right: 22px; bottom: 22px; translate: 0 0; width: 64px; height: 64px; font-size: 22px; }
+.game-card .gc-new { position: absolute; left: 16px; top: 16px; font-family: var(--hand); font-size: 20px; line-height: 1; padding: 6px 14px 7px; border-radius: 999px; background: #fff; color: #5b3fa0; rotate: -4deg; box-shadow: 0 8px 20px -8px rgba(40,20,70,.5); }
 
 @media (max-width: 800px) {
   .game-cards, .mini-lb { grid-template-columns: 1fr; gap: 22px; }
+  .game-card.wide { flex-direction: column; }
+  .game-card.wide .gc-cover { flex: none; width: 100%; }
+  .game-card.wide .gc-body { padding: 24px 26px 26px; }
+  .game-card.wide h3 { font-size: 28px; }
   .soon { grid-template-columns: 1fr; padding: 28px 22px; gap: 14px; }
   .soon .soon-art { width: 84px; }
   .soon h3 { font-size: 25px; padding-right: 90px; }
@@ -275,7 +289,7 @@ html[data-theme='dark'] .soon .soon-stamp { color: var(--rose); border-color: va
   .mcard:not(.up):not(.done):hover .mc-in { transform: none; }
   .confetti, .mspark { display: none; }
   .mfloat { animation: none !important; }
-  .gbtn, .gbtn:hover, .gbtn:active, .game-card, .game-card:hover, .game-card:nth-child(2):hover { transform: none; transition: none; }
+  .gbtn, .gbtn:hover, .gbtn:active, .game-card, .game-card:hover, .game-card:nth-child(2):hover, .game-card.wide:hover, .game-card:hover .gc-cover img { transform: none; transition: none; }
   .lb li.ghost { animation: none !important; }
 }
 @media (forced-colors: active) {
